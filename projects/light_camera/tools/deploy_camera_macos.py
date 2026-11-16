@@ -26,7 +26,7 @@ PROJECT=ROOT/'projects/mosaico_shell'
 PACKAGE=ROOT/'projects/light_camera/dist/3'
 
 
-def preflight():
+def preflight(resume=False):
     verified=ROOT/'projects/light_camera/.codex-runs/verified-builds'/RUN/'verified-build.json'
     report=json.loads(verified.read_text())
     if report['build_status']!='ok' or report['target']!='esp32s31':raise RuntimeError('未找到已核验构建')
@@ -46,7 +46,11 @@ def preflight():
     manifest=json.loads((PACKAGE/'manifest.json').read_text());elf=(PACKAGE/'app.elf').read_bytes()
     encode_metadata(manifest,elf)
     if manifest['app_id']!='light_camera' or manifest['version']!=3:raise RuntimeError('相机包身份/版本不符')
-    return {'firmware':firmware,'partition':TABLE,'manifest':manifest,'device_id':DEVICE,'build':RUN}
+    plan={'firmware':firmware,'partition':TABLE,'manifest':manifest,'device_id':DEVICE,'build':RUN}
+    if resume:
+        from resume_camera_update import preflight_resume
+        plan['resume']=preflight_resume(ROOT)
+    return plan
 
 
 def validate_live(value,plan,expected_firmware=None):
@@ -81,6 +85,9 @@ def connection_state(cli,label):
 
 
 def deploy(cli,plan,install):
+    if plan.get('resume'):
+        from resume_camera_update import resume_host
+        resume_host(cli,plan,ROOT,validate_live,mirror_version,connection_state)
     before=validate_live(cli('before','device-status','--inventory'),plan)
     return_to_desktop(cli)
     validate_live(cli('idle-before','device-status','--inventory'),plan)
@@ -124,8 +131,10 @@ def deploy(cli,plan,install):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check-only',action='store_true');args=p.parse_args()
-    plan=preflight()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check-only',action='store_true')
+    p.add_argument('--resume-vibe-030',action='store_true',help='Resume the verified 0.3.0 Vibe Mode case using an application-only System Update bundle')
+    args=p.parse_args()
+    plan=preflight(args.resume_vibe_030)
     if args.check_only:
         print(json.dumps({'local_preflight':'passed','plan':plan,'device_contacted':False},ensure_ascii=False,indent=2));return 0
     evidence=ROOT/'projects/light_camera/.codex-runs/deploy'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
@@ -139,7 +148,7 @@ def main():
             command+=['--project',str(PROJECT)]
             if select:command+=['--device-id',DEVICE]
         command+=['--json']
-        timeout=660 if arguments[0]=='app-update' else 150 if arguments[0]=='takeover' else 90
+        timeout=660 if arguments[0] in ('app-update','system-update') else 150 if arguments[0]=='takeover' else 90
         with prefix.with_suffix('.jsonl' if jsonl else '.json').open('w') as out,prefix.with_suffix('.log').open('w') as err:
             try:result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,timeout=timeout)
             except subprocess.TimeoutExpired as error:raise RuntimeError(f'{label} 结果未知；保留 {prefix}，不重试写入') from error
@@ -172,7 +181,7 @@ def main():
             else:cli('claim','claim')
         else:cli('claim','claim')
         # Stop if another build replaced the reviewed files during discovery.
-        if preflight()!=plan:raise RuntimeError('部署前本地构建或包发生变化')
+        if preflight(args.resume_vibe_030)!=plan:raise RuntimeError('部署前本地构建或包发生变化')
         summary=deploy(cli,plan,install)
         capture=cli('desktop','screenshot',str(evidence/'desktop.png'))
         if capture.get('device',{}).get('device_id')!=DEVICE or str(capture.get('device',{}).get('boot_id'))!=summary['boot_id']:
