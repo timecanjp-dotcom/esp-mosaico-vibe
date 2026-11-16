@@ -74,3 +74,12 @@ SDK 使用固定 SHA 的本工作区副本，供 BSP 按其既有硬件补丁流
 媒体生命周期 ABI 2 不变；媒体 ABI 1 在原 close 后保留可选的
 open_share/poll_share/close_share。容器拥有 HTTP、系统网络调用与异步回调，ELF 只控制流程。
 旧宿主缺少传图尾部时提示不可用；完全没有 media 服务的旧容器仍不能启动相机。
+
+## 2026-11-16 18:17 构建反馈修复
+
+用户本地运行已通过依赖解析和大部分编译；本次实际失败为 app_platform 的 CMake
+漏声明 app_storage，导致 platform_camera.c 与 platform_photo_share.c 找不到公共头文件。
+已补入 PRIV_REQUIRES；不修改头文件路径、不增加私有路径访问。
+此前对象检查补充了头文件路径，不能检出此类依赖声明遗漏。
+check_target_objects.py 已改为严格使用当前 CMake 编译数据库，不再注入额外 include 路径。
+该修复仍需重新配置后的增量完整构建确认；尚未据此宣称链接或容量验收通过。
