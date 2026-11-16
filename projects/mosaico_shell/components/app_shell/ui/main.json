@@ -79,7 +79,7 @@
       "type": "container",
       "parent": 0,
       "x": 36,
-      "y": 142,
+      "y": 140,
       "w": 88,
       "h": 88,
       "name": "mirror_installed",
@@ -106,7 +106,8 @@
       "y": 54,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -115,7 +116,8 @@
       "y": 53,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -124,7 +126,8 @@
       "y": 52,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -133,7 +136,8 @@
       "y": 51,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -142,7 +146,8 @@
       "y": 50,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -151,7 +156,8 @@
       "y": 49,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -160,7 +166,8 @@
       "y": 48,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -169,7 +176,8 @@
       "y": 47,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -178,7 +186,8 @@
       "y": 46,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -187,7 +196,8 @@
       "y": 45,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -196,7 +206,8 @@
       "y": 44,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -205,7 +216,8 @@
       "y": 43,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -214,7 +226,8 @@
       "y": 42,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -223,7 +236,8 @@
       "y": 41,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -232,7 +246,8 @@
       "y": 40,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -241,7 +256,8 @@
       "y": 39,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -250,7 +266,8 @@
       "y": 38,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -259,7 +276,8 @@
       "y": 37,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -268,7 +286,8 @@
       "y": 36,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -277,7 +296,8 @@
       "y": 35,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -286,7 +306,8 @@
       "y": 34,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -295,7 +316,8 @@
       "y": 33,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -304,7 +326,8 @@
       "y": 32,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -313,7 +336,8 @@
       "y": 31,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -322,7 +346,8 @@
       "y": 30,
       "w": 3,
       "h": 3,
-      "bg_color": "#FAFAF7"
+      "bg_color": "#FAFAF7",
+      "hidden": true
     },
     {
       "type": "container",
@@ -334,7 +359,8 @@
       "bg_color": "#141615",
       "border_color": "#FAFAF7",
       "border_width": 3,
-      "radius": 0
+      "radius": 0,
+      "hidden": true
     },
     {
       "type": "container",
@@ -346,14 +372,15 @@
       "bg_color": "#141615",
       "border_color": "#FAFAF7",
       "border_width": 3,
-      "radius": 12
+      "radius": 12,
+      "hidden": true
     },
     {
       "type": "container",
       "parent": 0,
-      "x": 24,
-      "y": 232,
-      "w": 180,
+      "x": 12,
+      "y": 230,
+      "w": 136,
       "h": 35,
       "name": "mirror_name",
       "bind": "mirror_name",
@@ -365,23 +392,23 @@
       "parent": 35,
       "x": 0,
       "y": 0,
-      "w": 180,
+      "w": 136,
       "h": 35,
       "text": "映屏",
-      "font_size": 23,
+      "font_size": 20,
       "name": "selected_name",
       "bind": "selected_name",
       "font_charset": "映屏abcdefghijklmnopqrstuvwxyz0123456789_",
-      "fg_color": "#141615"
+      "fg_color": "#141615",
+      "text_align": "center"
     },
     {
-      "type": "button",
+      "type": "container",
       "parent": 0,
-      "x": 310,
-      "y": 179,
-      "w": 146,
-      "h": 52,
-      "callback": "next_app",
+      "x": 204,
+      "y": 426,
+      "w": 106,
+      "h": 36,
       "bg_color": "#EAECE6",
       "radius": 10,
       "name": "next_app",
@@ -394,12 +421,13 @@
       "parent": 37,
       "x": 0,
       "y": 0,
-      "w": 146,
-      "h": 52,
-      "text": "下一个 ›",
-      "font_size": 21,
+      "w": 106,
+      "h": 36,
+      "text": "下一页 ›",
+      "font_size": 18,
       "text_align": "center",
-      "fg_color": "#141615"
+      "fg_color": "#141615",
+      "hidden": true
     },
     {
       "type": "label",
@@ -420,7 +448,7 @@
       "parent": 0,
       "x": 24,
       "y": 430,
-      "w": 432,
+      "w": 176,
       "h": 30,
       "text": "0 个应用",
       "font_size": 18,
@@ -2490,6 +2518,1322 @@
       "font_size": 18,
       "fg_color": "#FFFFFF",
       "text_align": "center"
+    },
+    {
+      "type": "container",
+      "parent": 6,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon0_camera",
+      "bind": "icon0_camera",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 212,
+      "x": 16,
+      "y": 28,
+      "w": 56,
+      "h": 39,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 8
+    },
+    {
+      "type": "container",
+      "parent": 212,
+      "x": 28,
+      "y": 21,
+      "w": 22,
+      "h": 11,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 212,
+      "x": 31,
+      "y": 34,
+      "w": 28,
+      "h": 28,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 14
+    },
+    {
+      "type": "container",
+      "parent": 212,
+      "x": 40,
+      "y": 43,
+      "w": 10,
+      "h": 10,
+      "bg_color": "#FAFAF7",
+      "radius": 5
+    },
+    {
+      "type": "container",
+      "parent": 212,
+      "x": 60,
+      "y": 34,
+      "w": 5,
+      "h": 5,
+      "bg_color": "#FAFAF7",
+      "radius": 2
+    },
+    {
+      "type": "container",
+      "parent": 6,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon0_mirror",
+      "bind": "icon0_mirror",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 218,
+      "x": 18,
+      "y": 24,
+      "w": 45,
+      "h": 32,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 4
+    },
+    {
+      "type": "container",
+      "parent": 218,
+      "x": 52,
+      "y": 39,
+      "w": 18,
+      "h": 29,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 4
+    },
+    {
+      "type": "container",
+      "parent": 218,
+      "x": 29,
+      "y": 64,
+      "w": 17,
+      "h": 3,
+      "bg_color": "#FAFAF7"
+    },
+    {
+      "type": "container",
+      "parent": 6,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon0_generic",
+      "bind": "icon0_generic",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 222,
+      "x": 25,
+      "y": 25,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 222,
+      "x": 48,
+      "y": 25,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 222,
+      "x": 25,
+      "y": 48,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 222,
+      "x": 48,
+      "y": 48,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 0,
+      "x": 180,
+      "y": 140,
+      "w": 88,
+      "h": 88,
+      "name": "app_tile1",
+      "bind": "app_tile1",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "button",
+      "parent": 227,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "open_app1",
+      "callback": "open_app1",
+      "radius": 18,
+      "bg_color": "#141615"
+    },
+    {
+      "type": "container",
+      "parent": 0,
+      "x": 156,
+      "y": 230,
+      "w": 136,
+      "h": 35,
+      "name": "app_label1",
+      "bind": "app_label1",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "label",
+      "parent": 229,
+      "x": 0,
+      "y": 0,
+      "w": 136,
+      "h": 35,
+      "text": "",
+      "font_size": 20,
+      "fg_color": "#141615",
+      "text_align": "center",
+      "name": "app_name1",
+      "bind": "app_name1",
+      "font_charset": "映屏光影相机abcdefghijklmnopqrstuvwxyz0123456789_"
+    },
+    {
+      "type": "container",
+      "parent": 227,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon1_camera",
+      "bind": "icon1_camera",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 231,
+      "x": 16,
+      "y": 28,
+      "w": 56,
+      "h": 39,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 8
+    },
+    {
+      "type": "container",
+      "parent": 231,
+      "x": 28,
+      "y": 21,
+      "w": 22,
+      "h": 11,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 231,
+      "x": 31,
+      "y": 34,
+      "w": 28,
+      "h": 28,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 14
+    },
+    {
+      "type": "container",
+      "parent": 231,
+      "x": 40,
+      "y": 43,
+      "w": 10,
+      "h": 10,
+      "bg_color": "#FAFAF7",
+      "radius": 5
+    },
+    {
+      "type": "container",
+      "parent": 231,
+      "x": 60,
+      "y": 34,
+      "w": 5,
+      "h": 5,
+      "bg_color": "#FAFAF7",
+      "radius": 2
+    },
+    {
+      "type": "container",
+      "parent": 227,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon1_mirror",
+      "bind": "icon1_mirror",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 237,
+      "x": 18,
+      "y": 24,
+      "w": 45,
+      "h": 32,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 4
+    },
+    {
+      "type": "container",
+      "parent": 237,
+      "x": 52,
+      "y": 39,
+      "w": 18,
+      "h": 29,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 4
+    },
+    {
+      "type": "container",
+      "parent": 237,
+      "x": 29,
+      "y": 64,
+      "w": 17,
+      "h": 3,
+      "bg_color": "#FAFAF7"
+    },
+    {
+      "type": "container",
+      "parent": 227,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon1_generic",
+      "bind": "icon1_generic",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 241,
+      "x": 25,
+      "y": 25,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 241,
+      "x": 48,
+      "y": 25,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 241,
+      "x": 25,
+      "y": 48,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 241,
+      "x": 48,
+      "y": 48,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 0,
+      "x": 324,
+      "y": 140,
+      "w": 88,
+      "h": 88,
+      "name": "app_tile2",
+      "bind": "app_tile2",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "button",
+      "parent": 246,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "open_app2",
+      "callback": "open_app2",
+      "radius": 18,
+      "bg_color": "#141615"
+    },
+    {
+      "type": "container",
+      "parent": 0,
+      "x": 300,
+      "y": 230,
+      "w": 136,
+      "h": 35,
+      "name": "app_label2",
+      "bind": "app_label2",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "label",
+      "parent": 248,
+      "x": 0,
+      "y": 0,
+      "w": 136,
+      "h": 35,
+      "text": "",
+      "font_size": 20,
+      "fg_color": "#141615",
+      "text_align": "center",
+      "name": "app_name2",
+      "bind": "app_name2",
+      "font_charset": "映屏光影相机abcdefghijklmnopqrstuvwxyz0123456789_"
+    },
+    {
+      "type": "container",
+      "parent": 246,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon2_camera",
+      "bind": "icon2_camera",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 250,
+      "x": 16,
+      "y": 28,
+      "w": 56,
+      "h": 39,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 8
+    },
+    {
+      "type": "container",
+      "parent": 250,
+      "x": 28,
+      "y": 21,
+      "w": 22,
+      "h": 11,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 250,
+      "x": 31,
+      "y": 34,
+      "w": 28,
+      "h": 28,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 14
+    },
+    {
+      "type": "container",
+      "parent": 250,
+      "x": 40,
+      "y": 43,
+      "w": 10,
+      "h": 10,
+      "bg_color": "#FAFAF7",
+      "radius": 5
+    },
+    {
+      "type": "container",
+      "parent": 250,
+      "x": 60,
+      "y": 34,
+      "w": 5,
+      "h": 5,
+      "bg_color": "#FAFAF7",
+      "radius": 2
+    },
+    {
+      "type": "container",
+      "parent": 246,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon2_mirror",
+      "bind": "icon2_mirror",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 256,
+      "x": 18,
+      "y": 24,
+      "w": 45,
+      "h": 32,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 4
+    },
+    {
+      "type": "container",
+      "parent": 256,
+      "x": 52,
+      "y": 39,
+      "w": 18,
+      "h": 29,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 4
+    },
+    {
+      "type": "container",
+      "parent": 256,
+      "x": 29,
+      "y": 64,
+      "w": 17,
+      "h": 3,
+      "bg_color": "#FAFAF7"
+    },
+    {
+      "type": "container",
+      "parent": 246,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon2_generic",
+      "bind": "icon2_generic",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 260,
+      "x": 25,
+      "y": 25,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 260,
+      "x": 48,
+      "y": 25,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 260,
+      "x": 25,
+      "y": 48,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 260,
+      "x": 48,
+      "y": 48,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 0,
+      "x": 36,
+      "y": 280,
+      "w": 88,
+      "h": 88,
+      "name": "app_tile3",
+      "bind": "app_tile3",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "button",
+      "parent": 265,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "open_app3",
+      "callback": "open_app3",
+      "radius": 18,
+      "bg_color": "#141615"
+    },
+    {
+      "type": "container",
+      "parent": 0,
+      "x": 12,
+      "y": 370,
+      "w": 136,
+      "h": 35,
+      "name": "app_label3",
+      "bind": "app_label3",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "label",
+      "parent": 267,
+      "x": 0,
+      "y": 0,
+      "w": 136,
+      "h": 35,
+      "text": "",
+      "font_size": 20,
+      "fg_color": "#141615",
+      "text_align": "center",
+      "name": "app_name3",
+      "bind": "app_name3",
+      "font_charset": "映屏光影相机abcdefghijklmnopqrstuvwxyz0123456789_"
+    },
+    {
+      "type": "container",
+      "parent": 265,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon3_camera",
+      "bind": "icon3_camera",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 269,
+      "x": 16,
+      "y": 28,
+      "w": 56,
+      "h": 39,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 8
+    },
+    {
+      "type": "container",
+      "parent": 269,
+      "x": 28,
+      "y": 21,
+      "w": 22,
+      "h": 11,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 269,
+      "x": 31,
+      "y": 34,
+      "w": 28,
+      "h": 28,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 14
+    },
+    {
+      "type": "container",
+      "parent": 269,
+      "x": 40,
+      "y": 43,
+      "w": 10,
+      "h": 10,
+      "bg_color": "#FAFAF7",
+      "radius": 5
+    },
+    {
+      "type": "container",
+      "parent": 269,
+      "x": 60,
+      "y": 34,
+      "w": 5,
+      "h": 5,
+      "bg_color": "#FAFAF7",
+      "radius": 2
+    },
+    {
+      "type": "container",
+      "parent": 265,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon3_mirror",
+      "bind": "icon3_mirror",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 275,
+      "x": 18,
+      "y": 24,
+      "w": 45,
+      "h": 32,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 4
+    },
+    {
+      "type": "container",
+      "parent": 275,
+      "x": 52,
+      "y": 39,
+      "w": 18,
+      "h": 29,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 4
+    },
+    {
+      "type": "container",
+      "parent": 275,
+      "x": 29,
+      "y": 64,
+      "w": 17,
+      "h": 3,
+      "bg_color": "#FAFAF7"
+    },
+    {
+      "type": "container",
+      "parent": 265,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon3_generic",
+      "bind": "icon3_generic",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 279,
+      "x": 25,
+      "y": 25,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 279,
+      "x": 48,
+      "y": 25,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 279,
+      "x": 25,
+      "y": 48,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 279,
+      "x": 48,
+      "y": 48,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 0,
+      "x": 180,
+      "y": 280,
+      "w": 88,
+      "h": 88,
+      "name": "app_tile4",
+      "bind": "app_tile4",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "button",
+      "parent": 284,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "open_app4",
+      "callback": "open_app4",
+      "radius": 18,
+      "bg_color": "#141615"
+    },
+    {
+      "type": "container",
+      "parent": 0,
+      "x": 156,
+      "y": 370,
+      "w": 136,
+      "h": 35,
+      "name": "app_label4",
+      "bind": "app_label4",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "label",
+      "parent": 286,
+      "x": 0,
+      "y": 0,
+      "w": 136,
+      "h": 35,
+      "text": "",
+      "font_size": 20,
+      "fg_color": "#141615",
+      "text_align": "center",
+      "name": "app_name4",
+      "bind": "app_name4",
+      "font_charset": "映屏光影相机abcdefghijklmnopqrstuvwxyz0123456789_"
+    },
+    {
+      "type": "container",
+      "parent": 284,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon4_camera",
+      "bind": "icon4_camera",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 288,
+      "x": 16,
+      "y": 28,
+      "w": 56,
+      "h": 39,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 8
+    },
+    {
+      "type": "container",
+      "parent": 288,
+      "x": 28,
+      "y": 21,
+      "w": 22,
+      "h": 11,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 288,
+      "x": 31,
+      "y": 34,
+      "w": 28,
+      "h": 28,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 14
+    },
+    {
+      "type": "container",
+      "parent": 288,
+      "x": 40,
+      "y": 43,
+      "w": 10,
+      "h": 10,
+      "bg_color": "#FAFAF7",
+      "radius": 5
+    },
+    {
+      "type": "container",
+      "parent": 288,
+      "x": 60,
+      "y": 34,
+      "w": 5,
+      "h": 5,
+      "bg_color": "#FAFAF7",
+      "radius": 2
+    },
+    {
+      "type": "container",
+      "parent": 284,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon4_mirror",
+      "bind": "icon4_mirror",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 294,
+      "x": 18,
+      "y": 24,
+      "w": 45,
+      "h": 32,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 4
+    },
+    {
+      "type": "container",
+      "parent": 294,
+      "x": 52,
+      "y": 39,
+      "w": 18,
+      "h": 29,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 4
+    },
+    {
+      "type": "container",
+      "parent": 294,
+      "x": 29,
+      "y": 64,
+      "w": 17,
+      "h": 3,
+      "bg_color": "#FAFAF7"
+    },
+    {
+      "type": "container",
+      "parent": 284,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon4_generic",
+      "bind": "icon4_generic",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 298,
+      "x": 25,
+      "y": 25,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 298,
+      "x": 48,
+      "y": 25,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 298,
+      "x": 25,
+      "y": 48,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 298,
+      "x": 48,
+      "y": 48,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 0,
+      "x": 324,
+      "y": 280,
+      "w": 88,
+      "h": 88,
+      "name": "app_tile5",
+      "bind": "app_tile5",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "button",
+      "parent": 303,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "open_app5",
+      "callback": "open_app5",
+      "radius": 18,
+      "bg_color": "#141615"
+    },
+    {
+      "type": "container",
+      "parent": 0,
+      "x": 300,
+      "y": 370,
+      "w": 136,
+      "h": 35,
+      "name": "app_label5",
+      "bind": "app_label5",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "label",
+      "parent": 305,
+      "x": 0,
+      "y": 0,
+      "w": 136,
+      "h": 35,
+      "text": "",
+      "font_size": 20,
+      "fg_color": "#141615",
+      "text_align": "center",
+      "name": "app_name5",
+      "bind": "app_name5",
+      "font_charset": "映屏光影相机abcdefghijklmnopqrstuvwxyz0123456789_"
+    },
+    {
+      "type": "container",
+      "parent": 303,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon5_camera",
+      "bind": "icon5_camera",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 307,
+      "x": 16,
+      "y": 28,
+      "w": 56,
+      "h": 39,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 8
+    },
+    {
+      "type": "container",
+      "parent": 307,
+      "x": 28,
+      "y": 21,
+      "w": 22,
+      "h": 11,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 307,
+      "x": 31,
+      "y": 34,
+      "w": 28,
+      "h": 28,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 14
+    },
+    {
+      "type": "container",
+      "parent": 307,
+      "x": 40,
+      "y": 43,
+      "w": 10,
+      "h": 10,
+      "bg_color": "#FAFAF7",
+      "radius": 5
+    },
+    {
+      "type": "container",
+      "parent": 307,
+      "x": 60,
+      "y": 34,
+      "w": 5,
+      "h": 5,
+      "bg_color": "#FAFAF7",
+      "radius": 2
+    },
+    {
+      "type": "container",
+      "parent": 303,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon5_mirror",
+      "bind": "icon5_mirror",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 313,
+      "x": 18,
+      "y": 24,
+      "w": 45,
+      "h": 32,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 4
+    },
+    {
+      "type": "container",
+      "parent": 313,
+      "x": 52,
+      "y": 39,
+      "w": 18,
+      "h": 29,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 4
+    },
+    {
+      "type": "container",
+      "parent": 313,
+      "x": 29,
+      "y": 64,
+      "w": 17,
+      "h": 3,
+      "bg_color": "#FAFAF7"
+    },
+    {
+      "type": "container",
+      "parent": 303,
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 88,
+      "name": "icon5_generic",
+      "bind": "icon5_generic",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 317,
+      "x": 25,
+      "y": 25,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 317,
+      "x": 48,
+      "y": 25,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 317,
+      "x": 25,
+      "y": 48,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "container",
+      "parent": 317,
+      "x": 48,
+      "y": 48,
+      "w": 15,
+      "h": 15,
+      "bg_color": "#141615",
+      "border_color": "#FAFAF7",
+      "border_width": 3,
+      "radius": 3
+    },
+    {
+      "type": "button",
+      "parent": 37,
+      "x": 0,
+      "y": 0,
+      "w": 106,
+      "h": 36,
+      "callback": "next_app",
+      "bg_color": "#EAECE6",
+      "radius": 10
+    },
+    {
+      "type": "label",
+      "parent": 322,
+      "x": 0,
+      "y": 0,
+      "w": 106,
+      "h": 36,
+      "text": "下一页 ›",
+      "font_size": 18,
+      "text_align": "center",
+      "fg_color": "#141615"
     }
   ]
 }

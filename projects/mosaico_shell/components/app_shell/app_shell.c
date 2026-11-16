@@ -16,6 +16,7 @@ struct app_shell {
     void *timer;
     bool rendered, pressed;
     bool hold_candidate,hold_consumed;
+    int held_slot;
     uint64_t hold_started;
     esp_gsp_err_t last_error;
 };
@@ -26,6 +27,44 @@ void app_shell_video_bindings(uint16_t *canvas,uint16_t *visible)
 static void remember(struct app_shell *shell, esp_gsp_err_t result)
 {
     if (result!=ESP_GSP_OK) shell->last_error=result;
+}
+static const char *app_title(const char *id)
+{
+    return !strcmp(id,"mirror") ? "映屏" : !strcmp(id,"light_camera") ? "光影相机" : id;
+}
+typedef struct {
+    esp_gsp_err_t (*tile)(esp_gsp_handle_t,bool),(*label)(esp_gsp_handle_t,bool);
+    esp_gsp_err_t (*text)(esp_gsp_handle_t,const char *);
+    esp_gsp_err_t (*camera)(esp_gsp_handle_t,bool),(*mirror)(esp_gsp_handle_t,bool),(*generic)(esp_gsp_handle_t,bool);
+} tile_bindings_t;
+#define TILE(i,t,l,n) {gsp_shell_##t##_set_visible,gsp_shell_##l##_set_visible,gsp_shell_##n##_set_text, \
+    gsp_shell_icon##i##_camera_set_visible,gsp_shell_icon##i##_mirror_set_visible,gsp_shell_icon##i##_generic_set_visible}
+static const tile_bindings_t tiles[SHELL_APPS_PER_PAGE]={
+    TILE(0,mirror_installed,mirror_name,selected_name),TILE(1,app_tile1,app_label1,app_name1),
+    TILE(2,app_tile2,app_label2,app_name2),TILE(3,app_tile3,app_label3,app_name3),
+    TILE(4,app_tile4,app_label4,app_name4),TILE(5,app_tile5,app_label5,app_name5)};
+#undef TILE
+static const char *slot_id(struct app_shell *s,unsigned slot)
+{
+    /* Old host fixtures may supply only a selected application. */
+    if (slot==0 && !s->snapshot.apps[0][0] && s->snapshot.mirror_installed)return s->snapshot.app_name;
+    return slot<SHELL_APPS_PER_PAGE ? s->snapshot.apps[slot] : "";
+}
+static bool select_slot(struct app_shell *s,unsigned slot,bool edit)
+{
+    const char *id=slot_id(s,slot);
+    if (!*id)return false;
+    if (s->platform.select_app)return s->platform.select_app(s->platform.context,id,edit);
+    return edit ? s->platform.manage && s->platform.manage(s->platform.context,SHELL_EDIT_APPS)
+        : s->platform.open_mirror(s->platform.context);
+}
+static int slot_at(int32_t x,int32_t y)
+{
+    for (unsigned i=0;i<SHELL_APPS_PER_PAGE;++i) {
+        int left=36+(int)(i%3)*144,top=140+(int)(i/3)*140;
+        if (x>=left && x<left+88 && y>=top && y<top+88)return (int)i;
+    }
+    return -1;
 }
 static bool connection_request(struct app_shell *s,shell_connection_action_t action,const char *argument)
 {
@@ -147,7 +186,7 @@ static void refresh(esp_gsp_handle_t ui, void *context)
     if (s->hold_candidate && s->pressed && !s->hold_consumed && s->platform.manage
             && s->platform.time_ms(s->platform.context)-s->hold_started>=650) {
         s->hold_consumed=true;
-        s->platform.manage(s->platform.context,SHELL_EDIT_APPS);
+        select_slot(s,(unsigned)s->held_slot,true);
     }
     app_shell_snapshot_t *next=&s->next;
     if (!s->platform.read(s->platform.context,next)) {
@@ -171,12 +210,18 @@ static void refresh(esp_gsp_handle_t ui, void *context)
     remember(s,gsp_shell_erase_data_set_text(ui,next->erase_data ? "☑  一并删除数据" : "□  一并删除数据"));
     remember(s,gsp_shell_pending_set_visible(ui,next->page==SHELL_OPENING || next->page==SHELL_STOPPING || next->page==SHELL_DELETING));
     remember(s,gsp_shell_pending_text_set_text(ui,next->page==SHELL_DELETING ? "正在删除" : next->page==SHELL_STOPPING ? "正在退出" : "正在打开"));
-    remember(s,gsp_shell_mirror_installed_set_visible(ui,next->mirror_installed));
-    remember(s,gsp_shell_mirror_name_set_visible(ui,next->mirror_installed));
-    const char *name=!next->app_name[0] || !strcmp(next->app_name,"mirror") ? "映屏" : !strcmp(next->app_name,"light_camera") ? "光影相机" : next->app_name;
-    remember(s,gsp_shell_selected_name_set_text(ui,name));
+    for (unsigned i=0;i<SHELL_APPS_PER_PAGE;++i) {
+        const char *id=slot_id(s,i);bool visible=*id!=0;
+        bool camera=!strcmp(id,"light_camera"),mirror=!strcmp(id,"mirror");
+        remember(s,tiles[i].tile(ui,visible));remember(s,tiles[i].label(ui,visible));
+        remember(s,tiles[i].text(ui,app_title(id)));
+        remember(s,tiles[i].camera(ui,visible && camera));
+        remember(s,tiles[i].mirror(ui,visible && mirror));
+        remember(s,tiles[i].generic(ui,visible && !camera && !mirror));
+    }
+    const char *name=app_title(next->app_name);
     remember(s,gsp_shell_manage_name_set_text(ui,name));
-    remember(s,gsp_shell_next_app_set_visible(ui,next->page==SHELL_HOME && next->app_count>1));
+    remember(s,gsp_shell_next_app_set_visible(ui,next->page==SHELL_HOME && next->app_count>SHELL_APPS_PER_PAGE));
     remember(s,gsp_shell_empty_set_visible(ui,next->app_count==0));
     char count[32]; snprintf(count,sizeof(count),"%u 个应用",next->app_count);
     remember(s,gsp_shell_app_count_set_text(ui,count));
@@ -222,9 +267,12 @@ static void event(esp_gsp_handle_t ui, const esp_gsp_event_t *event, void *conte
             return;
         }
     }
-    if (gsp_shell_event_is_open_mirror(event) && s->snapshot.page==SHELL_HOME) {
+    int slot=gsp_shell_event_is_open_mirror(event) ? 0 : gsp_shell_event_is_open_app1(event) ? 1
+        : gsp_shell_event_is_open_app2(event) ? 2 : gsp_shell_event_is_open_app3(event) ? 3
+        : gsp_shell_event_is_open_app4(event) ? 4 : gsp_shell_event_is_open_app5(event) ? 5 : -1;
+    if (slot>=0 && s->snapshot.page==SHELL_HOME) {
         if (s->hold_consumed) return;
-        if (!s->platform.open_mirror(s->platform.context)) {
+        if (!select_slot(s,(unsigned)slot,false)) {
             remember(s,gsp_shell_error_text_set_text(ui,"无法启动应用"));
             remember(s,gsp_shell_error_set_visible(ui,true));
         }
@@ -238,9 +286,10 @@ static void pointer(esp_gsp_handle_t ui, int32_t x, int32_t y, bool pressed, voi
     if (s->snapshot.page==SHELL_HOME) {
         if (pressed && !s->pressed) {
             s->hold_started=s->platform.time_ms(s->platform.context);
-            s->hold_candidate=s->snapshot.mirror_installed && x>=36 && x<=124 && y>=142 && y<=230;
+            s->held_slot=slot_at(x,y);
+            s->hold_candidate=s->held_slot>=0 && *slot_id(s,(unsigned)s->held_slot);
             s->hold_consumed=false;
-        } else if (pressed && (x<24 || x>136 || y<130 || y>242)) s->hold_candidate=false;
+        } else if (pressed && slot_at(x,y)!=s->held_slot) s->hold_candidate=false;
         if (!pressed) s->hold_candidate=false;
     } else s->hold_candidate=false;
     if (s->snapshot.page!=SHELL_WAITING) { s->pressed=pressed; return; }

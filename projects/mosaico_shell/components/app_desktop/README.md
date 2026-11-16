@@ -29,7 +29,12 @@ mirror identity/path and UI availability without reboot.
 
 Application management now enumerates verified active packages at boot and after
 activation/removal. The legacy mirror-named snapshot/command fields represent the
-currently selected App; selection cycles by app ID without a fixed catalog limit.
+currently selected App. The desktop displays six verified active App IDs per page,
+ordered by ID, with page wraparound and no fixed total catalog limit. The selected
+App's executable/version stays separate from the page's visible IDs. Taps and long
+presses enqueue an explicit App ID; the owner revalidates its active record before
+launch or management. Known camera/mirror IDs have distinct resident vector icons;
+other Apps currently use a generic fallback until resource metadata is implemented.
 Long press (650 ms) enters management, then explicit delete confirmation. Manager
 owns delete/data policy, rechecks idle runtime and no pending uploads, publishes
 DELETING, calls app_store_uninstall, and refreshes catalog. Render-task callbacks

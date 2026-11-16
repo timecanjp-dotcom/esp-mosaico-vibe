@@ -20,8 +20,9 @@ sources=[
     'app_connectivity/app_connectivity.c','app_connectivity/connection_http.c',
     'app_photo_share/photo_share.c','app_photo_share/photo_qr.c','app_photo_share/third_party/qrcodegen.c']
 out=ROOT/'projects/light_camera/.codex-runs/target-share';out.mkdir(parents=True,exist_ok=True)
-for name in sources:
-    source=(ROOT/'projects/mosaico_shell/components'/name).resolve()
+source_paths=[(ROOT/'projects/mosaico_shell/components'/name).resolve() for name in sources]
+source_paths.append((ROOT/'submodule/esp-mosaico-bsp/components/mosaico_module_camera/mosaico_camera.c').resolve())
+for source in source_paths:
     entry=by_file.get(source)
     if not entry:
         raise SystemExit(f'Configure this project first; no current compilation command for {source}')

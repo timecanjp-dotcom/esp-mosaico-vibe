@@ -32,6 +32,8 @@ typedef struct {
     app_runtime_t *runtime;
     app_transfer_rpc_t *installer;
     app_store_record_t catalog_record;
+    char catalog_ids[SHELL_APPS_PER_PAGE][49];
+    unsigned catalog_offset;
     app_platform_t *platform;
     app_orientation_t *orientation;
     app_connectivity_t *connectivity;
@@ -74,6 +76,14 @@ static bool connection_action(void *context,shell_connection_action_t action,con
     memset(request.argument,0,sizeof(request.argument));return result;
 }
 static bool open_mirror(void *context) { return submit(context,COMMAND_OPEN); }
+static bool select_app(void *context,const char *id,bool edit)
+{
+    desktop_t *ctx=context;
+    if (!id || !*id || strlen(id)>48) return false;
+    desktop_command_t request={.command=edit ? COMMAND_MANAGE_BASE+SHELL_EDIT_APPS : COMMAND_OPEN};
+    strcpy(request.argument,id);
+    return xQueueSend(ctx->commands,&request,0)==pdTRUE;
+}
 static void app_action(void *context,uint32_t action)
 { desktop_t *ctx=context;app_platform_action(ctx->platform,action); }
 static bool return_home(void *context) { return submit(context,COMMAND_HOME); }
@@ -88,16 +98,33 @@ static bool manage(void *context,shell_manage_action_t action)
 static void reload_catalog(desktop_t *ctx,bool advance)
 {
     unsigned count=0;
-    int found=app_store_catalog(APP_STORAGE_ROOT,ctx->app_id,advance,&ctx->catalog_record,&count);
+    int found=app_store_catalog(APP_STORAGE_ROOT,ctx->app_id,false,&ctx->catalog_record,&count);
     if (found==APP_STORE_OK) {
         strcpy(ctx->app_id,ctx->catalog_record.app_id);
         strcpy(ctx->executable,ctx->catalog_record.executable);
         ctx->version=ctx->catalog_record.version;
     } else { ctx->version=0;ctx->executable[0]=0; }
+    if (advance)ctx->catalog_offset+=SHELL_APPS_PER_PAGE;
+    if (ctx->catalog_offset>=count)ctx->catalog_offset=0;
+    memset(ctx->catalog_ids,0,sizeof(ctx->catalog_ids));
+    if (found==APP_STORE_OK) {
+        unsigned enumerated=0;
+        int result=app_store_catalog(APP_STORAGE_ROOT,"",false,&ctx->catalog_record,&enumerated);
+        for (unsigned i=0;result==APP_STORE_OK && i<count && i<ctx->catalog_offset+SHELL_APPS_PER_PAGE;++i) {
+            if (i>=ctx->catalog_offset)strcpy(ctx->catalog_ids[i-ctx->catalog_offset],ctx->catalog_record.app_id);
+            if (i+1<count) {
+                /* current may alias out: the catalog clears out before scanning. */
+                char current[49];strcpy(current,ctx->catalog_record.app_id);
+                result=app_store_catalog(APP_STORAGE_ROOT,current,true,&ctx->catalog_record,&enumerated);
+            }
+        }
+    }
     portENTER_CRITICAL(&ctx->lock);
     ctx->snapshot.mirror_installed=found==APP_STORE_OK;
     ctx->snapshot.app_count=count;
     strcpy(ctx->snapshot.app_name,found==APP_STORE_OK ? ctx->app_id : "");
+    memcpy(ctx->snapshot.apps,ctx->catalog_ids,sizeof(ctx->catalog_ids));
+    ctx->snapshot.app_offset=ctx->catalog_offset;
     ctx->reported_version=ctx->version;
     ctx->snapshot.error=(found==APP_STORE_OK || found==APP_STORE_NOT_FOUND)
         ? SHELL_ERROR_NONE : SHELL_ERROR_START;
@@ -272,6 +299,17 @@ static void worker(void *context)
         desktop_command_t request;
         if (xQueueReceive(ctx->commands,&request,pdMS_TO_TICKS(20))==pdTRUE) {
             int command=request.command;
+            if ((command==COMMAND_OPEN || command==COMMAND_MANAGE_BASE+SHELL_EDIT_APPS) && request.argument[0]) {
+                if (ctx->snapshot.page!=SHELL_HOME || app_runtime_state(ctx->runtime)!=APP_RUNTIME_HOME
+                        || app_transfer_rpc_busy(ctx->installer))continue;
+                int result=app_store_read_active(APP_STORAGE_ROOT,request.argument,&ctx->catalog_record);
+                if (result!=APP_STORE_OK) { record_result(ctx,result);reload_catalog(ctx,false);continue; }
+                strcpy(ctx->app_id,ctx->catalog_record.app_id);
+                strcpy(ctx->executable,ctx->catalog_record.executable);ctx->version=ctx->catalog_record.version;
+                portENTER_CRITICAL(&ctx->lock);
+                strcpy(ctx->snapshot.app_name,ctx->app_id);ctx->reported_version=ctx->version;
+                ++ctx->snapshot.revision;portEXIT_CRITICAL(&ctx->lock);
+            }
             if(command>=COMMAND_CONNECTION_BASE) {
                 handle_connection(ctx,(shell_connection_action_t)(command-COMMAND_CONNECTION_BASE),request.argument);
                 memset(request.argument,0,sizeof(request.argument));
@@ -380,7 +418,7 @@ esp_err_t app_desktop_start(const app_desktop_mirror_t *mirror, bool catalog_inv
     err=app_connectivity_start(&ctx->connectivity);
     if(err!=ESP_OK)ESP_LOGW("desktop","System connectivity unavailable: %s",esp_err_to_name(err));
     refresh_connections(ctx);
-    app_shell_platform_t platform={.context=ctx,.open_mirror=open_mirror,
+    app_shell_platform_t platform={.context=ctx,.open_mirror=open_mirror,.select_app=select_app,
         .return_home=return_home,.manage=manage,.app_action=app_action,.touch_changed=touch_changed,.connection_action=connection_action,.read=read_snapshot,.time_ms=clock_ms};
     err=app_shell_create(ctx->ui,&platform,&ctx->shell);
     if (err!=ESP_OK) return err;

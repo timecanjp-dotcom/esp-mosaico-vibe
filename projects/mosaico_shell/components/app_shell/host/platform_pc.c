@@ -39,6 +39,16 @@ static bool home(void *context)
     fprintf(stderr,"shell_sim: stopping (simulated resource drain)\n");
     return true;
 }
+static bool select_app(void *context,const char *id,bool edit)
+{
+    (void)context;
+    bool found=false;
+    for(unsigned i=0;i<SHELL_APPS_PER_PAGE;++i)if(!strcmp(id,fixture.snapshot.apps[i]))found=true;
+    if(!found || fixture.snapshot.page!=SHELL_HOME)return false;
+    strcpy(fixture.snapshot.app_name,id);
+    if(edit) {fixture.snapshot.page=SHELL_MANAGE;++fixture.snapshot.revision;return true;}
+    return open_mirror(context);
+}
 static bool manage(void *context,shell_manage_action_t action)
 {
     (void)context;
@@ -55,7 +65,11 @@ static bool manage(void *context,shell_manage_action_t action)
     else if (action==SHELL_DELETE_CONFIRM && page==SHELL_DELETE) {
         fixture.snapshot.page=SHELL_HOME;--fixture.snapshot.app_count;
         fixture.snapshot.mirror_installed=fixture.snapshot.app_count!=0;
-        strcpy(fixture.snapshot.app_name,fixture.snapshot.app_count ? "mirror" : "");
+        unsigned target=0;
+        while(target<SHELL_APPS_PER_PAGE && strcmp(fixture.snapshot.apps[target],fixture.snapshot.app_name))++target;
+        for(unsigned i=target;i+1<SHELL_APPS_PER_PAGE;++i)strcpy(fixture.snapshot.apps[i],fixture.snapshot.apps[i+1]);
+        fixture.snapshot.apps[SHELL_APPS_PER_PAGE-1][0]=0;
+        strcpy(fixture.snapshot.app_name,fixture.snapshot.apps[0]);
     } else return false;
     ++fixture.snapshot.revision;return true;
 }
@@ -171,7 +185,11 @@ esp_gsp_err_t gsp_bridge_app_init(esp_gsp_handle_t ui)
     b->available=b->enabled=b->advertising=true;b->count=1;
     strcpy(b->name,"Mosaico-Shutter");strcpy(b->bonded[0],"A1:B2:C3:D4:E5:F6");
     strcpy(fixture.snapshot.app_name,installed ? "mirror" : "");
-    if (mode && !strcmp(mode,"catalog")) fixture.snapshot.app_count=2;
+    if(installed)strcpy(fixture.snapshot.apps[0],"mirror");
+    if (mode && !strcmp(mode,"catalog")) {
+        fixture.snapshot.app_count=2;
+        strcpy(fixture.snapshot.apps[0],"light_camera");strcpy(fixture.snapshot.apps[1],"mirror");
+    }
     fixture.fail_start=mode && strcmp(mode,"start-fail")==0;
     fixture.fail_stop=mode && strcmp(mode,"stop-fail")==0;
     fixture.engine=ui;
@@ -182,7 +200,7 @@ esp_gsp_err_t gsp_bridge_app_init(esp_gsp_handle_t ui)
         /* Immutable fixture source is retained until backend process exit:
          * deinit may run before final renderer/canvas teardown. */
     }
-    app_shell_platform_t platform={.open_mirror=open_mirror,.return_home=home,.manage=manage,.connection_action=connections,.read=read_state,.time_ms=now,.applied=applied};
+    app_shell_platform_t platform={.open_mirror=open_mirror,.select_app=select_app,.return_home=home,.manage=manage,.connection_action=connections,.read=read_state,.time_ms=now,.applied=applied};
     return app_shell_create(ui,&platform,&fixture.ui);
 }
 void gsp_bridge_app_deinit(esp_gsp_handle_t ui)
