@@ -3,11 +3,24 @@ import copy
 from pathlib import Path
 import tempfile
 import unittest
+import sys
 import deploy_camera_macos as deploy
 import resume_camera_update as resume
 
 
 class ResumeChecks(unittest.TestCase):
+    def test_resume_commands_parse_in_product_cli(self):
+        sys.path.insert(0,str(deploy.ROOT/'submodule/esp-mosaico-utils/mosaico-tools/tools'))
+        from mosaico_cli.cli import build_parser
+        for arguments,select in [(['operation-status',resume.OPERATION],False),
+                                 (['device-status','--inventory'],True),
+                                 (['logs','--snapshot'],True),
+                                 (['crash','--archive'],True),
+                                 (['system-update','--skip-build','--timeout','600'],True)]:
+            command=['iris',*arguments,'--project',str(deploy.PROJECT),'--json']
+            if select:command+=['--device-id',deploy.DEVICE]
+            build_parser().parse_args(command)
+
     def fixture(self):
         plan=deploy.preflight(True)
         normal=copy.deepcopy(plan['resume']['before'])
@@ -24,7 +37,9 @@ class ResumeChecks(unittest.TestCase):
     def run_case(self,root,plan,normal,live,operation,events,unknown=False):
         def cli(label,*args,**kwargs):
             events.append(label)
-            if label=='original-operation':return {'operation':operation}
+            if label=='original-operation':
+                self.assertIs(kwargs.get('select'),False)
+                return {'operation':operation}
             if label=='resume-live':return live
             if label=='host-system-update':
                 if unknown:raise RuntimeError('outcome unknown')

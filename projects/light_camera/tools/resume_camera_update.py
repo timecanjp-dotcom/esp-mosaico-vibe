@@ -31,7 +31,7 @@ def preflight_resume(root):
 def resume_host(cli,plan,root,validate,mirror_version,connection_state):
     saved=plan['resume']
     # Re-read terminal outcome before any new write, even on repeated invocations.
-    operation=cli('original-operation','operation-status',OPERATION)['operation']
+    operation=cli('original-operation','operation-status',OPERATION,select=False)['operation']
     if not (operation.get('operation_id')==OPERATION and operation.get('device_id')==plan['device_id']
             and operation.get('status')=='failed' and operation.get('error')==FAILURE
             and operation.get('progress',{}).get('stage')=='recovery_connected'):
