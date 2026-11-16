@@ -86,11 +86,13 @@ static int gallery(photo_share_t *s,const photo_share_response_t *r,uint64_t bef
     }
     if (send_text(r,"</section>")) return -1;
     if (count>PAGE_SIZE && formatted(s,r,"<a href='page/%lu'>更早的照片 →</a>",(unsigned long)s->ids[PAGE_SIZE-1])) return -1;
-    if (send_text(r,"<details><summary>连接家庭 Wi-Fi</summary><p>首次连接可在这里配网。提交后查看开发板的新二维码，手机切回同一个 Wi-Fi 再扫码。"
+    if (r->join_wifi && send_text(r,"<details><summary>连接家庭 Wi-Fi</summary><p>首次连接可在这里配网。提交后查看开发板的新二维码，手机切回同一个 Wi-Fi 再扫码。"
         "连接失败仍可使用当前热点下载。Wi-Fi 密码仅保留至本次传输关闭。</p>"
         "<form method=post action=wifi accept-charset=UTF-8><label>Wi-Fi 名称<input name=ssid maxlength=32 required autocomplete=off></label>"
         "<label>Wi-Fi 密码<input name=password type=password maxlength=63 autocomplete=off></label><button>连接 Wi-Fi</button></form></details>"
-        "<p><small>使用完毕，请在开发板上点“返回拍照”关闭传输。</small></p></main></html>")) return -1;
+        "")) return -1;
+    if (!r->join_wifi && send_text(r,"<p>连接家庭 Wi-Fi：先在开发板返回桌面，打开设置 → Wi-Fi 完成连接，再打开相机的传输页面。</p>")) return -1;
+    if (send_text(r,"<p><small>使用完毕，请在开发板上点“返回拍照”关闭传输。</small></p></main></html>")) return -1;
     return r->send(r->context,NULL,0);
 }
 static int photo(photo_share_t *s,const photo_share_response_t *r,const char *name,bool download)

@@ -2,7 +2,7 @@
 
 Portable resident-host photo export protocol and QR rendering. Depends on libc
 filesystem I/O only; no network stack, ESP-IDF driver, ELF callback or UI global.
-`app_platform` owns Wi-Fi/HTTP; it creates this instance with a container-selected
+`app_platform` owns HTTP and leases system networking; it creates this instance with a container-selected
 camera data directory and a 32-hex session token, then handles one request at a time
 on its HTTP task. No other task may use/destroy the instance until HTTP is joined.
 
@@ -14,11 +14,12 @@ not a full file index. JPEG sends reuse a 2 KiB instance buffer, capped at 256 K
 Only canonical camera names are accepted. Host O_NOFOLLOW rejects symbolic links;
 LittleFS does not implement links. Arbitrary paths and unfinished .part are denied.
 
-POST wifi accepts bounded form fields (32-byte SSID, 0 or 8..63-byte password),
+An optional join_wifi callback enables legacy POST wifi with bounded form fields (32-byte SSID, 0 or 8..63-byte password),
 decodes once, rejects duplicates/control bytes/unknown fields, and copies a request
 to a one-item owner-task queue via join_wifi. Callback must copy before returning.
-Malformed input never reaches Wi-Fi. The adapter sets RAM storage, bounded socket
-waits and a request deadline. No request logs contain credentials or session URL.
+Malformed input never reaches Wi-Fi. The current system-backed adapter omits this
+callback and registers GET only; the gallery instead directs users to desktop
+settings. It uses bounded socket waits and a request deadline. No request logs contain credentials or session URL.
 
 `photo_share_qr` renders a 480-square RGB565 frame from a URL, with a four-module
 quiet zone. Its working buffers are temporary heap allocations only when URL

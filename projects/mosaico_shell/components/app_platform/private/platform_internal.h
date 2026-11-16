@@ -1,5 +1,6 @@
 #pragma once
 #include "app_platform.h"
+#include "app_connectivity.h"
 #include "driver/jpeg_decode.h"
 #include "esp_netif.h"
 #include "esp_http_server.h"
@@ -19,6 +20,7 @@ typedef struct {
     atomic_bool borrowed;
 } platform_rgb_t;
 struct app_platform {
+    app_connectivity_t *connectivity;
     mosaico_platform_v1 services;
     mosaico_media_v1 media;
     platform_camera_t *camera;

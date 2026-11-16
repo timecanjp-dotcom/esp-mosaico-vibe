@@ -35,6 +35,8 @@ static int close_services(void *context)
     if (result!=MOSAICO_OK) return result;
     result=platform_network_close(p);
     if (result!=MOSAICO_OK) return result;
+    result=app_connectivity_client_close(p->connectivity);
+    if (result!=MOSAICO_OK) return result;
     result=platform_image_close(p);
     if (result!=MOSAICO_OK) return result;
     p->closing=false;atomic_store(&p->input,0);
@@ -67,8 +69,6 @@ esp_err_t app_platform_create(esp_gsp_handle_t ui,uint16_t canvas,uint16_t visib
         if (!retained) free(p);
         return result;
     }
-    esp_err_t hid=app_shutter_start();
-    if (hid!=ESP_OK) ESP_LOGW("platform","HID unavailable: %s",esp_err_to_name(hid));
     p->services=(mosaico_platform_v1){.abi=1,.size=sizeof(p->services),.context=p,
         .open_ap=platform_open_ap,.open_http=platform_open_http,.set_info=platform_set_info,
         .take_upload=platform_take_upload,.release_upload=platform_release_upload,
@@ -100,3 +100,6 @@ void app_platform_action(app_platform_t *p,uint32_t action)
 {
     if (p) atomic_fetch_or(&p->app_actions,action);
 }
+
+void app_platform_set_connectivity(app_platform_t *p,app_connectivity_t *connectivity)
+{ if(p)p->connectivity=connectivity; }

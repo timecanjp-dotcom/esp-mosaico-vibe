@@ -1,11 +1,18 @@
 #pragma once
 #include "esp_gsp.h"
-#include <stdint.h>
+#include "mosaico_system_v1.h"
 #include "mosaico_media_v1.h"
+#include <stdint.h>
 
 typedef struct app_shell *app_shell_handle_t;
 typedef enum { SHELL_HOME, SHELL_OPENING, SHELL_WAITING, SHELL_STOPPING,
-    SHELL_INSTALL, SHELL_DELETE, SHELL_DELETING, SHELL_MANAGE } shell_page_t;
+    SHELL_INSTALL, SHELL_DELETE, SHELL_DELETING, SHELL_MANAGE,
+    SHELL_SETTINGS,SHELL_WIFI,SHELL_WIFI_PASSWORD,SHELL_BLUETOOTH,
+    SHELL_WIFI_FORGET,SHELL_BT_DEVICE,SHELL_BT_FORGET } shell_page_t;
+typedef enum { CONN_SETTINGS,CONN_WIFI,CONN_BLUETOOTH,CONN_BACK,CONN_WIFI_TOGGLE,
+    CONN_WIFI_SCAN,CONN_WIFI_NEXT,CONN_WIFI_SELECT,CONN_WIFI_JOIN,CONN_WIFI_DISCONNECT,
+    CONN_WIFI_FORGET_PROMPT,CONN_WIFI_FORGET_CONFIRM,CONN_BT_TOGGLE,CONN_BT_ADVERTISE,
+    CONN_BT_SELECT,CONN_BT_DISCONNECT,CONN_BT_FORGET_PROMPT,CONN_BT_FORGET_CONFIRM } shell_connection_action_t;
 typedef enum { SHELL_ERROR_NONE, SHELL_ERROR_START, SHELL_ERROR_STOP, SHELL_ERROR_RUNTIME,
     SHELL_ERROR_MANAGE } shell_error_t;
 typedef enum { SHELL_ADD_APP, SHELL_EDIT_APPS, SHELL_DELETE_PROMPT,
@@ -19,6 +26,9 @@ typedef struct {
     bool connected;
     bool erase_data;
     char app_name[49];
+    mosaico_connection_snapshot_t connections;
+    char selected_ssid[33],selected_peer[18];
+    unsigned wifi_offset;
 } app_shell_snapshot_t;
 typedef struct {
     void *context;
@@ -26,8 +36,9 @@ typedef struct {
     bool (*open_mirror)(void *context);
     bool (*return_home)(void *context);
     bool (*manage)(void *context, shell_manage_action_t action);
-    void (*app_action)(void *context,uint32_t action);
+    void (*app_action)(void *,uint32_t action);
     void (*touch_changed)(void *context,bool pressed);
+    bool (*connection_action)(void *,shell_connection_action_t,const char *argument);
     bool (*read)(void *context, app_shell_snapshot_t *snapshot);
     uint64_t (*time_ms)(void *context);
     /* Optional observation after all revision setters have completed/admitted.

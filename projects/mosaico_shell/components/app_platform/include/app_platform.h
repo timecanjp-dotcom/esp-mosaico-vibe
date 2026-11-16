@@ -14,3 +14,6 @@ void app_platform_reset_error(app_platform_t *platform);
 /* Set identity only when the runtime is HOME. The platform scopes media I/O. */
 esp_err_t app_platform_select(app_platform_t *,const char *app_id);
 void app_platform_action(app_platform_t *,uint32_t action);
+
+struct app_connectivity;
+void app_platform_set_connectivity(app_platform_t *,struct app_connectivity *);

@@ -19,8 +19,8 @@ single app_manager task (24 KiB stack). No worker invokes ELF code. HTTP callbac
 only access host-owned strings, queues and buffers; canvas release callbacks only
 clear a host-owned atomic lease. Button callbacks only set atomic input bits.
 
-open_ap copies strings and starts a RAM-configured AP. lwIP/event loop are system
-services retained across App close; the AP/netif/Wi-Fi driver are per-App resources.
+open_ap acquires a hotspot lease from the resident app_connectivity owner. The
+radio driver, station profile, netifs and system event loop survive App close.
 open_http copies route/content-type/response-header choices and starts one server
 with 8 KiB stack, 2-second socket waits and a 3-second total body receive budget.
 Three preallocated payload buffers and a one-item latest queue replace stale
@@ -40,7 +40,7 @@ driver never draws the LCD directly, replaces its IRQ callback or initializes a
 second panel. GSP's official two-buffer TE compose pool overlaps composition
 with full-frame transfer; screenshot/input and bottom-edge navigation stay live.
 
-close first joins HTTP, then drains/deinitializes AP/Wi-Fi, stops/hides canvas,
+close first joins HTTP, releases the App hotspot lease, stops/hides canvas,
 and waits for the GSP render/presenter fence and all release callbacks before
 freeing image resources. A failed/unfinished stop returns BUSY and retains memory;
 no forced task deletion, callback into unloaded ELF or live DMA buffer free.
@@ -84,13 +84,14 @@ No photo/ELF callback executes on an asynchronous hardware task.
 
 ## Optional phone transfer
 
-platform_photo_share owns a per-session hotspot, RAM-configured STA, HTTP service
-and file/QR adapter. It uses app_photo_share's scoped portable protocol. The HTTP
-task only touches its request buffers and a one-item provisioning queue; owner
-poll applies Wi-Fi changes and updates the GSP scene. An atomic stopping flag
-rejects ongoing/new work during close. HTTP join precedes freeing its state;
-GSP fences precede releasing display buffers. Network initialization failures
-retain context for the same retryable close path. No asynchronous ELF calls.
-Credentials are not saved to NVS; AP remains available while joining a LAN.
-Transfer pauses and releases the camera; returning reopens capture. See the
-application's phone-transfer guide for explicit simulated/device boundaries.
+platform_photo_share reuses app_connectivity's station snapshot and only borrows
+an AP lease if no system link exists or the station disconnects during transfer.
+It never initializes/deinitializes Wi-Fi or changes/saves station credentials.
+The HTTP task serves scoped JPEG files through app_photo_share. No provisioning
+callback is installed; the web gallery points to desktop Wi-Fi settings.
+An atomic stopping flag rejects work during close. HTTP join precedes freeing
+protocol state; GSP fences precede releasing display buffers. Partial startup
+retains context for the same retryable close path. No asynchronous ELF calls.
+Camera resources are released before transfer and reopened on return. System STA
+and its saved profile survive close. See the phone-transfer guide for test and
+hardware limits, including the current full-build process-table permission error.

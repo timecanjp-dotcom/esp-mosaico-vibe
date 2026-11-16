@@ -59,6 +59,46 @@ static bool manage(void *context,shell_manage_action_t action)
     } else return false;
     ++fixture.snapshot.revision;return true;
 }
+/* Radio results below are deterministic simulator data, never real connections. */
+static bool connections(void *context,shell_connection_action_t action,const char *argument)
+{
+    (void)context;
+    app_shell_snapshot_t *s=&fixture.snapshot;
+    mosaico_wifi_snapshot_t *w=&s->connections.wifi;
+    mosaico_bt_snapshot_t *b=&s->connections.bluetooth;
+    switch(action) {
+    case CONN_SETTINGS:s->page=SHELL_SETTINGS;break;
+    case CONN_WIFI:s->page=SHELL_WIFI;break;
+    case CONN_BLUETOOTH:s->page=SHELL_BLUETOOTH;break;
+    case CONN_BACK:
+        s->page=s->page==SHELL_SETTINGS ? SHELL_HOME :
+            s->page==SHELL_WIFI_PASSWORD || s->page==SHELL_WIFI_FORGET ? SHELL_WIFI :
+            s->page==SHELL_BT_FORGET ? SHELL_BT_DEVICE :
+            s->page==SHELL_BT_DEVICE ? SHELL_BLUETOOTH : SHELL_SETTINGS;break;
+    case CONN_WIFI_TOGGLE:w->enabled=!w->enabled;w->state=w->enabled?MOSAICO_WIFI_IDLE:MOSAICO_WIFI_OFF;break;
+    case CONN_WIFI_SCAN:break;
+    case CONN_WIFI_NEXT:s->wifi_offset=0;break;
+    case CONN_WIFI_SELECT:
+        strcpy(s->selected_ssid,argument);
+        if(!strcmp(argument,"Studio")){s->page=SHELL_WIFI_PASSWORD;break;}
+        strcpy(w->ssid,argument);strcpy(w->ip,"10.0.0.8");w->state=MOSAICO_WIFI_IP_READY;w->configured=true;break;
+    case CONN_WIFI_JOIN:
+        if(strlen(argument)<8){s->error=SHELL_ERROR_MANAGE;++s->revision;return true;}
+        strcpy(w->ssid,s->selected_ssid);strcpy(w->ip,"10.0.0.8");w->state=MOSAICO_WIFI_IP_READY;
+        w->configured=true;s->page=SHELL_WIFI;break;
+    case CONN_WIFI_DISCONNECT:w->ssid[0]=w->ip[0]=0;w->state=MOSAICO_WIFI_IDLE;break;
+    case CONN_WIFI_FORGET_PROMPT:s->page=SHELL_WIFI_FORGET;break;
+    case CONN_WIFI_FORGET_CONFIRM:w->configured=false;w->ssid[0]=w->ip[0]=0;w->state=MOSAICO_WIFI_IDLE;s->page=SHELL_WIFI;break;
+    case CONN_BT_TOGGLE:b->enabled=!b->enabled;b->advertising=b->enabled;b->connected=false;break;
+    case CONN_BT_ADVERTISE:b->enabled=true;b->advertising=true;break;
+    case CONN_BT_SELECT:strcpy(s->selected_peer,argument);s->page=SHELL_BT_DEVICE;break;
+    case CONN_BT_DISCONNECT:b->connected=false;b->advertising=false;break;
+    case CONN_BT_FORGET_PROMPT:s->page=SHELL_BT_FORGET;break;
+    case CONN_BT_FORGET_CONFIRM:b->count=0;b->connected=false;s->page=SHELL_BLUETOOTH;break;
+    default:return false;
+    }
+    s->error=SHELL_ERROR_NONE;++s->connections.wifi.revision;++s->revision;return true;
+}
 static bool read_state(void *context, app_shell_snapshot_t *out)
 {
     (void)context;
@@ -105,8 +145,8 @@ static void applied(void *context, uint32_t revision, esp_gsp_err_t error)
         FILE *file=fopen(temporary,"w");
         bool saved=false;
         if (file) {
-            int written=fprintf(file,"{\"revision\":%u,\"page\":%d,\"error\":%d,\"app_count\":%u,\"installed\":%s,\"erase_data\":%s,\"app_name\":\"%s\"}\n",
-                out->revision,out->page,out->error,out->app_count,out->mirror_installed ? "true" : "false",out->erase_data ? "true" : "false",out->app_name);
+            int written=fprintf(file,"{\"revision\":%u,\"page\":%d,\"error\":%d,\"app_count\":%u,\"installed\":%s,\"erase_data\":%s,\"app_name\":\"%s\",\"wifi_on\":%s,\"wifi_state\":%u,\"configured\":%s,\"bt_on\":%s,\"bt_count\":%u}\n",
+                out->revision,out->page,out->error,out->app_count,out->mirror_installed ? "true" : "false",out->erase_data ? "true" : "false",out->app_name,out->connections.wifi.enabled ? "true" : "false",out->connections.wifi.state,out->connections.wifi.configured ? "true" : "false",out->connections.bluetooth.enabled ? "true" : "false",out->connections.bluetooth.count);
             int closed=fclose(file);
             if (written>0 && closed==0) saved=rename(temporary,path)==0;
         }
@@ -120,7 +160,16 @@ esp_gsp_err_t gsp_bridge_app_init(esp_gsp_handle_t ui)
 {
     const char *mode=getenv("MOSAICO_SIM_CASE");
     bool installed=!mode || strcmp(mode,"empty")!=0;
-    fixture.snapshot=(app_shell_snapshot_t){.revision=1,.page=SHELL_HOME,.mirror_installed=installed,.app_count=installed ? 1 : 0};
+    memset(&fixture.snapshot,0,sizeof(fixture.snapshot));
+    fixture.snapshot.revision=1;fixture.snapshot.page=SHELL_HOME;
+    fixture.snapshot.mirror_installed=installed;fixture.snapshot.app_count=installed ? 1 : 0;
+    mosaico_wifi_snapshot_t *w=&fixture.snapshot.connections.wifi;
+    w->enabled=true;w->state=MOSAICO_WIFI_IDLE;w->count=2;
+    strcpy(w->networks[0].ssid,"Studio");w->networks[0].secure=1;w->networks[0].rssi=-42;
+    strcpy(w->networks[1].ssid,"Guest");w->networks[1].rssi=-60;
+    mosaico_bt_snapshot_t *b=&fixture.snapshot.connections.bluetooth;
+    b->available=b->enabled=b->advertising=true;b->count=1;
+    strcpy(b->name,"Mosaico-Shutter");strcpy(b->bonded[0],"A1:B2:C3:D4:E5:F6");
     strcpy(fixture.snapshot.app_name,installed ? "mirror" : "");
     if (mode && !strcmp(mode,"catalog")) fixture.snapshot.app_count=2;
     fixture.fail_start=mode && strcmp(mode,"start-fail")==0;
@@ -133,7 +182,7 @@ esp_gsp_err_t gsp_bridge_app_init(esp_gsp_handle_t ui)
         /* Immutable fixture source is retained until backend process exit:
          * deinit may run before final renderer/canvas teardown. */
     }
-    app_shell_platform_t platform={.open_mirror=open_mirror,.return_home=home,.manage=manage,.read=read_state,.time_ms=now,.applied=applied};
+    app_shell_platform_t platform={.open_mirror=open_mirror,.return_home=home,.manage=manage,.connection_action=connections,.read=read_state,.time_ms=now,.applied=applied};
     return app_shell_create(ui,&platform,&fixture.ui);
 }
 void gsp_bridge_app_deinit(esp_gsp_handle_t ui)

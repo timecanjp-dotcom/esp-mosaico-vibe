@@ -8,62 +8,24 @@
 #include "lwip/tcp.h"
 #include <stdlib.h>
 #include <string.h>
-enum { AP_RX_STATIC=6, AP_RX_DYNAMIC=16, AP_TX_DYNAMIC=16, AP_RX_BA_WINDOW=6 };
-
 int platform_open_ap(void *context,const char *ssid,const char *password,unsigned channel)
 {
     app_platform_t *p=context;
-    if (p->closing || p->wifi_initialized || !ssid || !password || !*ssid
-            || strlen(ssid)>31 || strlen(password)<8 || strlen(password)>63
-            || channel<1 || channel>11) return MOSAICO_ERROR;
-    atomic_store(&p->input,0);
-    p->last_error=0;
-    if (!p->netif_stack_ready) {
-        esp_err_t error=esp_netif_init();
-        if (error!=ESP_OK) return platform_error(p,"netif init",error);
-        p->netif_stack_ready=true;
-    }
-    esp_err_t result=esp_event_loop_create_default();
-    if (result!=ESP_OK && result!=ESP_ERR_INVALID_STATE) return platform_error(p,"event loop",result);
-    p->netif=esp_netif_create_default_wifi_ap();
-    if (!p->netif) return platform_error(p,"AP netif",ESP_ERR_NO_MEM);
-    p->wifi_init=(wifi_init_config_t)WIFI_INIT_CONFIG_DEFAULT();
-    /* One screen-upload client: keep static RX >= negotiated block-ack
-     * window, and bound dynamic pools so LCD/HTTP retain internal DMA RAM. */
-    p->wifi_init.static_rx_buf_num=AP_RX_STATIC;
-    p->wifi_init.dynamic_rx_buf_num=AP_RX_DYNAMIC;
-    p->wifi_init.dynamic_tx_buf_num=AP_TX_DYNAMIC;
-    p->wifi_init.rx_ba_win=AP_RX_BA_WINDOW;
-    ESP_LOGI("platform","Before Wi-Fi init: internal free=%u largest=%u, PSRAM=%u",
-        (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),
-        (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),
-        (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
-    result=esp_wifi_init(&p->wifi_init);
-    if (result!=ESP_OK) return platform_error(p,"wifi init",result);
-    p->wifi_initialized=true;
-    memset(&p->wifi_config,0,sizeof(p->wifi_config));
-    memcpy(p->wifi_config.ap.ssid,ssid,strlen(ssid));
-    memcpy(p->wifi_config.ap.password,password,strlen(password));
-    p->wifi_config.ap.ssid_len=(uint8_t)strlen(ssid);
-    p->wifi_config.ap.channel=(uint8_t)channel;
-    p->wifi_config.ap.max_connection=1;
-    p->wifi_config.ap.authmode=WIFI_AUTH_WPA2_PSK;
-    p->wifi_config.ap.pmf_cfg.capable=true;
-    result=esp_wifi_set_storage(WIFI_STORAGE_RAM);
-    if (result!=ESP_OK) return platform_error(p,"wifi RAM storage",result);
-    result=esp_wifi_set_mode(WIFI_MODE_AP);
-    if (result!=ESP_OK) return platform_error(p,"wifi AP mode",result);
-    result=esp_wifi_set_config(WIFI_IF_AP,&p->wifi_config);
-    if (result!=ESP_OK) return platform_error(p,"wifi AP config",result);
-    result=esp_wifi_start();
-    if (result!=ESP_OK) return platform_error(p,"wifi start",result);
-    p->wifi_started=true;
-    result=esp_wifi_set_ps(WIFI_PS_NONE);
-    return result==ESP_OK ? MOSAICO_OK : platform_error(p,"wifi power save",result);
+    if(p->closing || p->wifi_started || !p->connectivity)return MOSAICO_ERROR;
+    atomic_store(&p->input,0);p->last_error=0;
+    esp_err_t result=app_connectivity_ap_acquire(p->connectivity,ssid,password,channel);
+    p->wifi_started=true; /* Also retain a partially acquired lease for stop. */
+    if(result!=ESP_OK)return platform_error(p,"system hotspot",result);
+    return MOSAICO_OK;
 }
 static esp_err_t low_latency(httpd_handle_t server,int socket)
 {
     (void)server;int yes=1;
+    /* AP+STA must not expose the unauthenticated viewfinder receiver to the
+     * upstream LAN. The legacy phone endpoint remains 192.168.4.1 only. */
+    struct sockaddr_in local;socklen_t size=sizeof(local);
+    if(getsockname(socket,(struct sockaddr*)&local,&size)!=0 || local.sin_family!=AF_INET ||
+            local.sin_addr.s_addr!=htonl(0xc0a80401u))return ESP_FAIL;
     return setsockopt(socket,IPPROTO_TCP,TCP_NODELAY,&yes,sizeof(yes))==0 ? ESP_OK : ESP_FAIL;
 }
 static void snapshot(app_platform_t *p)
@@ -125,7 +87,7 @@ int platform_open_http(void *context,unsigned port,const char *post,const char *
                        const char *info,const char *response_header,size_t max_bytes)
 {
     app_platform_t *p=context;
-    if (p->closing || p->server || !p->wifi_started || !post || !mime || !info || !response_header
+    if (p->closing || p->server || p->last_error || !p->wifi_started || !post || !mime || !info || !response_header
             || post[0]!='/' || info[0]!='/' || strlen(post)>31 || strlen(info)>31
             || strlen(mime)>31 || !*response_header || strlen(response_header)>31
             || !port || port>65535 || !max_bytes
@@ -189,14 +151,9 @@ int platform_network_close(app_platform_t *p)
     }
     if (p->leased_upload) return MOSAICO_BUSY;
     if (p->wifi_started) {
-        if (esp_wifi_stop()!=ESP_OK) return MOSAICO_BUSY;
+        if (app_connectivity_ap_release(p->connectivity)!=ESP_OK) return MOSAICO_BUSY;
         p->wifi_started=false;
     }
-    if (p->wifi_initialized) {
-        if (esp_wifi_deinit()!=ESP_OK) return MOSAICO_BUSY;
-        p->wifi_initialized=false;
-    }
-    if (p->netif) { esp_netif_destroy_default_wifi(p->netif);p->netif=NULL; }
     if (p->free_uploads) { vQueueDelete(p->free_uploads);p->free_uploads=NULL; }
     if (p->latest_upload) { vQueueDelete(p->latest_upload);p->latest_upload=NULL; }
     for (unsigned i=0;i<3;++i) { free(p->uploads[i]);p->uploads[i]=NULL; }

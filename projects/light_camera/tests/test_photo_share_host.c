@@ -41,8 +41,8 @@ int httpd_start(httpd_handle_t *server,const httpd_config_t *cfg){assert(cfg->se
 int httpd_register_uri_handler(httpd_handle_t server,const httpd_uri_t *r){(void)server;f.routes[f.route_count++]=*r;return f.route_error;}
 bool httpd_uri_match_wildcard(const char *a,const char *b,size_t n){(void)a;(void)b;(void)n;return true;}
 int platform_open_ap(void *context,const char *ssid,const char *password,unsigned channel)
-{app_platform_t *p=context;assert(strlen(ssid)>16 && strlen(password)==12 && channel==6);p->wifi_initialized=true;p->netif=&f.ap;return 0;}
-int platform_network_close(app_platform_t *p){++f.closed;if(f.network_busy)return MOSAICO_BUSY;p->server=NULL;p->wifi_initialized=false;p->netif=NULL;return 0;}
+{app_platform_t *p=context;assert(strlen(ssid)>16 && strlen(password)==12 && channel==6);p->wifi_started=true;p->netif=&f.ap;return 0;}
+int platform_network_close(app_platform_t *p){++f.closed;if(f.network_busy)return MOSAICO_BUSY;p->server=NULL;p->wifi_started=false;p->netif=NULL;return 0;}
 int platform_image_close(app_platform_t *p)
 {if(f.image_busy)return MOSAICO_BUSY;if(f.released){f.released(f.release_context);f.released=NULL;}for(unsigned i=0;i<2;++i){free(p->rgb[i].bytes);p->rgb[i].bytes=NULL;}p->canvas_visible=false;return 0;}
 void *heap_caps_aligned_alloc(size_t align,size_t size,unsigned flags){(void)align;(void)flags;return malloc(size);}
@@ -50,30 +50,37 @@ int esp_gsp_canvas_try_push(void *ui,uint16_t bind,const void *pixels,size_t str
 {(void)ui;(void)bind;assert(pixels && stride==960);if(f.released)f.released(f.release_context);f.released=released;f.release_context=context;return 0;}
 int app_shell_photo_share_view(void *ui,const mosaico_photo_share_view *v){(void)ui;f.view=*v;++f.shown;return f.view_error;}
 int app_shell_photo_share_hide(void *ui){(void)ui;++f.hidden;return 0;}
+
+esp_netif_t *esp_netif_get_handle_from_ifkey(const char *key)
+{ assert(!strcmp(key,"WIFI_AP_DEF"));return &f.ap; }
+void app_connectivity_snapshot(void *context,mosaico_connection_snapshot_t *snapshot)
+{
+    assert(context);memset(snapshot,0,sizeof(*snapshot));
+    snapshot->wifi.state=f.connected ? MOSAICO_WIFI_IP_READY : MOSAICO_WIFI_IDLE;
+    if (f.connected) strcpy(snapshot->wifi.ip,"192.168.1.42");
+}
 int main(void)
 {
-    app_platform_t *p=calloc(1,sizeof(*p));assert(p);strcpy(p->foreground_id,"light_camera");f.now=1;
-    assert(platform_photo_share_open(p)==0 && f.route_count==2 && p->photo_share);
-    assert(platform_photo_share_poll(p)==0 && f.view.state==MOSAICO_SHARE_HOTSPOT);
-    assert(strstr(f.view.url,"192.168.4.1:8080/s/"));char first_url[96];strcpy(first_url,f.view.url);
-    char uri[96];snprintf(uri,sizeof(uri),"%swifi",strstr(first_url,"/s/"));
-    httpd_req_t req={.user_ctx=f.routes[1].user_ctx,.method=HTTP_POST,.content_len=strlen(body),.uri=uri};
-    assert(f.routes[1].handler(&req)==0);f.now+=250000;
-    assert(platform_photo_share_poll(p)==0 && f.view.state==MOSAICO_SHARE_CONNECTING && f.joins==1);
-    assert(!strcmp((char *)f.config.sta.ssid,"Home"));f.connected=true;f.now+=250000;
+    app_platform_t *p=calloc(1,sizeof(*p));assert(p);p->connectivity=&f;strcpy(p->foreground_id,"light_camera");f.now=1;
+    f.connected=true;
+    assert(platform_photo_share_open(p)==0 && f.route_count==1 && p->photo_share && !p->wifi_started);
     assert(platform_photo_share_poll(p)==0 && f.view.state==MOSAICO_SHARE_LAN);
-    assert(strstr(f.view.url,"192.168.1.42:8080/s/"));f.connected=false;f.now+=250000;
-    assert(platform_photo_share_poll(p)==0 && f.view.state==MOSAICO_SHARE_FAILED);
+    assert(strstr(f.view.url,"192.168.1.42:8080/s/"));char first_url[96];strcpy(first_url,f.view.url);
+    assert(platform_photo_share_close(p)==0 && f.connected && !p->photo_share);
+    f.route_count=0;assert(platform_photo_share_open(p)==0);
+    assert(platform_photo_share_poll(p)==0 && strcmp(first_url,f.view.url));
+    f.connected=false;f.now+=250000;
+    assert(platform_photo_share_poll(p)==0 && f.view.state==MOSAICO_SHARE_HOTSPOT && p->wifi_started);
+    assert(strstr(f.view.url,"192.168.4.1:8080/s/"));
     f.network_busy=1;assert(platform_photo_share_close(p)==MOSAICO_BUSY && p->photo_share);
     f.network_busy=0;f.image_busy=1;assert(platform_photo_share_close(p)==MOSAICO_BUSY && p->photo_share);
     f.image_busy=0;assert(platform_photo_share_close(p)==0 && !p->photo_share && !p->server);
-    f.route_count=0;assert(platform_photo_share_open(p)==0);assert(platform_photo_share_poll(p)==0);
-    assert(strcmp(first_url,f.view.url));assert(platform_photo_share_close(p)==0);
-    f.route_count=0;f.mode_error=-1;assert(platform_photo_share_open(p)==MOSAICO_ERROR && p->photo_share);
-    assert(platform_photo_share_close(p)==0);f.mode_error=0;f.http_error=-1;
-    assert(platform_photo_share_open(p)==MOSAICO_ERROR);assert(platform_photo_share_close(p)==0);
+    f.route_count=0;assert(platform_photo_share_open(p)==0 && p->wifi_started);
+    assert(platform_photo_share_poll(p)==0 && f.view.state==MOSAICO_SHARE_HOTSPOT);
+    assert(platform_photo_share_close(p)==0 && !p->wifi_started);
+    f.http_error=-1;assert(platform_photo_share_open(p)==MOSAICO_ERROR);assert(platform_photo_share_close(p)==0);
     f.http_error=0;f.route_error=-1;f.route_count=0;
     assert(platform_photo_share_open(p)==MOSAICO_ERROR);assert(platform_photo_share_close(p)==0);
     strcpy(p->foreground_id,"mirror");assert(platform_photo_share_open(p)==MOSAICO_ERROR && !p->photo_share);
-    free(p);puts("photo host: real network adapter with explicit fakes, AP/STA handoff, failure rollback, close fences and token rotation passed");
+    free(p);puts("photo host: system STA reuse/preservation, AP fallback/lease release, failure rollback, close fences and token rotation passed");
 }

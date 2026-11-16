@@ -1,6 +1,7 @@
 #pragma once
 #include "mosaico_app_v2.h"
 #include "mosaico_media_v1.h"
+#include "mosaico_system_v1.h"
 #include "photo_share.h"
 #include <stdbool.h>
 #include <stdint.h>
@@ -28,7 +29,8 @@ typedef struct { const char *uri;int method;esp_err_t (*handler)(httpd_req_t *);
 typedef struct { uint8_t *bytes;size_t capacity;atomic_bool borrowed; } platform_rgb_t;
 typedef struct platform_photo_share platform_photo_share_t;
 typedef struct app_platform { platform_photo_share_t *photo_share;char foreground_id[49];
- bool closing,wifi_initialized,canvas_active,canvas_visible;httpd_handle_t server;
+ bool closing,wifi_initialized,wifi_started,canvas_active,canvas_visible;
+ void *connectivity;httpd_handle_t server;
  esp_netif_t *netif;httpd_config_t http_config;platform_rgb_t rgb[2];void *ui;uint16_t canvas_bind;
 } app_platform_t;
 #define APP_STORAGE_ROOT "/not-a-device-test"
@@ -66,3 +68,6 @@ void *heap_caps_aligned_alloc(size_t,size_t,unsigned);
 int esp_gsp_canvas_try_push(void *,uint16_t,const void *,size_t,void (*)(void *),void *);
 int app_shell_photo_share_view(void *,const mosaico_photo_share_view *);
 int app_shell_photo_share_hide(void *);
+
+esp_netif_t *esp_netif_get_handle_from_ifkey(const char *);
+void app_connectivity_snapshot(void *,mosaico_connection_snapshot_t *);

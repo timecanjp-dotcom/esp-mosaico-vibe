@@ -1,0 +1,32 @@
+[
+  {
+    "component": "espressif/esp_video",
+    "version": "2.4.1",
+    "sha256": "f6c641e330ca69ab97ca72a55504af935b8afe03c1721676a9e9444b39e10808",
+    "source": "https://components.espressif.com/components/espressif/esp_video/versions/2.4.1"
+  },
+  {
+    "component": "espressif/esp_cam_sensor",
+    "version": "2.4.0",
+    "sha256": "b1d66f42b573bfc246b5dff07690479f698d343b776543750244fb48ee1ec4cf",
+    "source": "https://components.espressif.com/components/espressif/esp_cam_sensor/versions/2.4.0"
+  },
+  {
+    "component": "espressif/esp_sccb_intf",
+    "version": "0.0.9",
+    "sha256": "7c88952bf4272863ce13aa29061689b7f07d01b845d994216d4142aaeaa5cdd3",
+    "source": "https://components.espressif.com/components/espressif/esp_sccb_intf/versions/0.0.9"
+  },
+  {
+    "component": "espressif/usb_host_uvc",
+    "version": "2.5.2",
+    "sha256": "5278d17fb08d2da02536d10b007c19e5cd3f499acf2712faff5c22acfdbcb7c7",
+    "source": "https://components.espressif.com/components/espressif/usb_host_uvc/versions/2.5.2"
+  },
+  {
+    "component": "espressif/usb",
+    "version": "1.6.1",
+    "sha256": "39a2fd6aed83e89ee54f3a2ea70cdfb6e7cae14d1b6bc50b41ce03c44837fdec",
+    "source": "https://components.espressif.com/components/espressif/usb/versions/1.6.1"
+  }
+]
