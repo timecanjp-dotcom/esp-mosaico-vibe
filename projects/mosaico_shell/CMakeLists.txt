@@ -19,6 +19,7 @@ endif()
 set(EXCLUDE_COMPONENTS app_hello)
 include("${MOSAICO_UTILS_ROOT}/esp-mosaico-vibe-mode/cmake/mosaico_idf_project.cmake")
 project(mosaico_shell VERSION 1.1.0)
+include("${CMAKE_CURRENT_LIST_DIR}/cmake/compact_container.cmake")
 include("${MOSAICO_UTILS_ROOT}/mosaico-tools/cmake/system_update.cmake")
 # Persistent packages/data are never delivered as a normal firmware resource.
 # Boot can initialize this partition only after verifying every byte is erased.

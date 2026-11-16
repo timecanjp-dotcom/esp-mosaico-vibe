@@ -95,3 +95,10 @@ App 不直接驱动 LCD、旋转面板、操作 NAND 或链接 ESP-IDF/FreeRTOS/
 完整固件构建仍被当前执行环境的 psutil/sysctl 进程表读取权限阻塞。
 主机测试及原生后端编译通过；尚未安装、实拍或完成手机实传验收。
 详细操作、日志和待验收项见 [传到手机](../../docs/light-camera-phone-transfer.md)。
+
+## 4 MiB 容器体积优化
+
+默认容器已在用户本地完成编译/链接，但 4,324,208 字节超过分区。
+已接入保留功能的体积配置；隔离重编译/链接测得 4,135,920 字节，剩余约 57 KiB。
+正式构建仍需本地重跑原 build_container_macos.command 确认。
+隔离测量不等于正式构建、安装或性能验收，详见 [体积报告](../../docs/container-size-optimization.md)。

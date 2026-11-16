@@ -40,3 +40,5 @@ See [Mosaico Screen implementation and validation status](iphone-screen.md) for 
 
 - [光影相机（仅拍照容器 App）](light-camera.md)
 - [光影相机：传到手机](light-camera-phone-transfer.md)
+
+- [相机版容器体积优化](container-size-optimization.md)

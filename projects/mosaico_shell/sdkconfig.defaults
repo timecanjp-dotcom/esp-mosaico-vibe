@@ -75,3 +75,7 @@ CONFIG_ELF_LOADER_LOAD_PSRAM=y
 # section protection locks that heap RW (no execute). Keep internal SRAM
 # protection, but let this trusted-app prototype execute its PSRAM images.
 # CONFIG_SPIRAM_PRE_CONFIGURE_MEMORY_PROTECTION is not set
+
+# Camera/mirror present raw canvases through platform hardware JPEG services.
+# No current shell image/resource requires GSP's separate JPEG decoder.
+# CONFIG_ESP_GSP_ENABLE_JPEG is not set
