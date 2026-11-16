@@ -13,7 +13,8 @@
 - 始终预留至少 512 KiB 空间；空间不足拒绝拍照，不删除照片、其他 App 或用户数据。
 - 更新保留照片；卸载沿用容器默认保留数据的规则。
 
-本版聚焦取景、滤镜、按键快门与保存；尚未实现相册浏览/删除、照片导出、上次滤镜持久化。
+本版聚焦取景、滤镜、按键快门与保存；已增加按会话启用的二维码照片页面、原图下载与家庭 Wi-Fi 配网；尚未实现板端相册浏览/删除、上次滤镜持久化。
+操作与验收边界见 [传到手机](../../docs/light-camera-phone-transfer.md)。
 预览轮询上限约 10 次/秒，**不代表已测得的 LCD 帧率**。成片方向、颜色及实际性能需四方向实板验收。
 
 ## 当前验证状态（2026-11-16，日本时间）
@@ -21,7 +22,7 @@
 | 层级 | 结果 |
 | --- | --- |
 | ESP-IDF | 已核对 SHA `7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe`，目标 esp32s31，doctor 通过 |
-| 独立 App | `dist/1/app.elf` 完整链接通过，32 位小端 RISC-V，`--no-undefined`，manifest 已生成实际大小和 SHA-256 |
+| 独立 App | `dist/3/app.elf` 完整链接通过，32 位小端 RISC-V，`--no-undefined`，manifest 已生成实际大小和 SHA-256 |
 | 核心逻辑 | ASan/UBSan：ABI 拒绝、滤镜、单/双击、触摸动作、保存失败、空间不足、退出重试、连续重开通过 |
 | 容器摄像头服务 | 真生产源码配显式硬件替身：帧所有权、双显示缓冲、退出栅栏、部分启动失败、文件落盘/发布、不覆盖、失败归还重试通过 |
 | 原有功能回归 | 图像缓冲、投屏 App、运行时/文件加载器/导航相关检查通过 |
@@ -39,8 +40,8 @@ GitHub 直接克隆遇到域名解析失败，因此本次复用了同一 GitHub
 
 ```sh
 python3 projects/light_camera/tools/run_checks.py
-# 已发布版本不可覆盖；现有 v1 如需重新发布请选择递增版本。
-python3 projects/light_camera/tools/build_app.py --version 2
+# 已发布版本不可覆盖；当前交付版本为 v3，如需重新发布请选择递增版本。
+python3 projects/light_camera/tools/build_app.py --version 4
 
 # 配置固定工具环境并检查/构建摄像头版容器；需要组件仓库可访问。
 bash projects/light_camera/tools/build_container_macos.command
@@ -61,7 +62,7 @@ bash projects/light_camera/tools/preview_macos.command
 容器升级验证通过后，解压交付 ZIP，再安装其中含 `manifest.json` 和 `app.elf` 的文件夹：
 
 ```sh
-development/app-container/tools/manage_apps_macos.command install projects/light_camera/dist/1
+development/app-container/tools/manage_apps_macos.command install projects/light_camera/dist/3
 ```
 
 ZIP 仅用于传输，不是新的容器包格式；没有伪装成 `.mosaicoapp`。本工程的 CMake 不产生独占固件，
@@ -82,3 +83,14 @@ ZIP 仅用于传输，不是新的容器包格式；没有伪装成 `.mosaicoapp
 取景复用缓冲；仅拍照时申请并复用 JPEG 输入/输出。约需 2.23 MiB 图像工作缓冲，加上传感器捕获缓冲、
 驱动和 UI 开销；实际余量需实板测量。停止时先排空显示/DMA、归还帧，再销毁摄像头/JPEG，BUSY 保留上下文重试。
 App 不直接驱动 LCD、旋转面板、操作 NAND 或链接 ESP-IDF/FreeRTOS/libc 私有符号。
+
+## 手机传图增量（2026-11-16，日本时间）
+
+点击右上角“传到手机”，手机先连接屏幕热点扫码；网页可配置同一家庭 Wi-Fi，
+连接成功后手机切回该网络扫码下载。支持原图预览、单张附件下载与分页。
+不经过云端；关闭传输后恢复拍照。Wi-Fi 配置仅用于本次会话。
+传输页面只在新容器上可用；旧媒体服务仍可运行拍照并提示传图不可用。
+
+核心与生产网络适配器替身测试通过；新增平台源码通过固定 S31 对象编译，
+独立 ELF 完整链接通过。完整容器构建仍被组件仓库访问失败阻塞；
+完整原生交互仍被 socket 限制阻塞；尚未安装或完成手机实传验收。

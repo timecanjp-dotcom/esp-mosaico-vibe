@@ -210,7 +210,7 @@ static int show_camera(void *context,const mosaico_camera_view *view)
     app_platform_t *p=context;
     if (!view || view->size<sizeof(*view)) return MOSAICO_ERROR;
     platform_camera_t *c=p->camera;
-    if (c && c->view_valid && memcmp(&c->view,view,sizeof(*view))==0) return MOSAICO_OK;
+    if (p->canvas_visible && c && c->view_valid && memcmp(&c->view,view,sizeof(*view))==0) return MOSAICO_OK;
     if (app_shell_camera_view(p->ui,view)!=ESP_GSP_OK) return MOSAICO_ERROR;
     p->canvas_visible=true;
     if (c) { c->view=*view;c->view_valid=true; }
@@ -246,5 +246,10 @@ void platform_camera_services(app_platform_t *p)
         .open_camera=open_camera,.take_frame=take_frame,.return_frame=return_frame,
         .present_frame=present_frame,.encode_frame=encode_frame,.begin_file=begin_file,
         .write_file=write_file,.finish_file=finish_file,.free_bytes=free_bytes,
-        .actions=actions,.show_camera=show_camera,.close=platform_camera_close};
+        .actions=actions,.show_camera=show_camera,.close=platform_camera_close
+#ifndef MOSAICO_CAMERA_HOST_TEST
+        ,.open_share=platform_photo_share_open,.poll_share=platform_photo_share_poll,
+        .close_share=platform_photo_share_close
+#endif
+    };
 }

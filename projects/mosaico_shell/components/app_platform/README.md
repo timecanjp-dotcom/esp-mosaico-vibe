@@ -81,3 +81,16 @@ retry. close fences GSP before freeing pixels or deleting the sensor/encoder.
 File publication syncs/closes a new .part before rename, preserving failures
 and refusing old-name overwrite. At least 512 KiB free space remains reserved.
 No photo/ELF callback executes on an asynchronous hardware task.
+
+## Optional phone transfer
+
+platform_photo_share owns a per-session hotspot, RAM-configured STA, HTTP service
+and file/QR adapter. It uses app_photo_share's scoped portable protocol. The HTTP
+task only touches its request buffers and a one-item provisioning queue; owner
+poll applies Wi-Fi changes and updates the GSP scene. An atomic stopping flag
+rejects ongoing/new work during close. HTTP join precedes freeing its state;
+GSP fences precede releasing display buffers. Network initialization failures
+retain context for the same retryable close path. No asynchronous ELF calls.
+Credentials are not saved to NVS; AP remains available while joining a LAN.
+Transfer pauses and releases the camera; returning reopens capture. See the
+application's phone-transfer guide for explicit simulated/device boundaries.

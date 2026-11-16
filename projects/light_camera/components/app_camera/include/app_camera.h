@@ -7,7 +7,7 @@ typedef struct {
     const mosaico_media_v1 *media;
     mosaico_camera_view view;
     uint64_t next_frame_us, feedback_until_us;
-    bool available, shutter_pending, file_open;
+    bool available, shutter_pending, file_open, sharing, share_starting, share_closing;
 } app_camera_t;
 void app_camera_filter(uint16_t *pixels, size_t count, unsigned filter);
 int app_camera_start(app_camera_t *, const mosaico_media_v1 *);

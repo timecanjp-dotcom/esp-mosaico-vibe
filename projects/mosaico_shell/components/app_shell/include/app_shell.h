@@ -42,6 +42,8 @@ esp_gsp_err_t app_shell_destroy(app_shell_handle_t *handle);
 esp_gsp_config_t app_shell_bundle_config(void);
 void app_shell_video_bindings(uint16_t *canvas,uint16_t *visible);
 
+esp_gsp_err_t app_shell_photo_share_view(esp_gsp_handle_t ui,const mosaico_photo_share_view *view);
+esp_gsp_err_t app_shell_photo_share_hide(esp_gsp_handle_t ui);
 /* Owner-task view setters; callbacks remain in the resident shell. */
 esp_gsp_err_t app_shell_camera_view(esp_gsp_handle_t ui,const mosaico_camera_view *view);
 esp_gsp_err_t app_shell_camera_hide(esp_gsp_handle_t ui);

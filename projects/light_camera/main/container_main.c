@@ -32,7 +32,7 @@ int app_main(int argc,char **argv)
     if (p->abi!=1 || p->size<offsetof(mosaico_platform_v1,media)+sizeof(p->media)
         || !p->input_events || !p->time_us || !p->close || !p->media) return MOSAICO_ERROR;
     const mosaico_media_v1 *m=p->media;
-    if (m->abi!=1 || m->size<sizeof(*m) || !m->open_camera || !m->take_frame
+    if (m->abi!=1 || m->size<offsetof(mosaico_media_v1,close)+sizeof(m->close) || !m->open_camera || !m->take_frame
         || !m->return_frame || !m->present_frame || !m->encode_frame || !m->begin_file
         || !m->write_file || !m->finish_file || !m->free_bytes || !m->actions
         || !m->show_camera || !m->close) return MOSAICO_ERROR;

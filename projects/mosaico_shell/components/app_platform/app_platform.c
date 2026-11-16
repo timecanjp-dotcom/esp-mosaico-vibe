@@ -29,7 +29,9 @@ static uint64_t time_us(void *context) { (void)context;return (uint64_t)esp_time
 static int close_services(void *context)
 {
     app_platform_t *p=context;p->closing=true;
-    int result=platform_camera_close(p);
+    int result=platform_photo_share_close(p);
+    if (result!=MOSAICO_OK) return result;
+    result=platform_camera_close(p);
     if (result!=MOSAICO_OK) return result;
     result=platform_network_close(p);
     if (result!=MOSAICO_OK) return result;
@@ -88,7 +90,7 @@ int platform_error(app_platform_t *p,const char *stage,esp_err_t error)
 
 esp_err_t app_platform_select(app_platform_t *p,const char *id)
 {
-    if (!p || p->camera || !id || id[0]<'a' || id[0]>'z' || strlen(id)>48) return ESP_ERR_INVALID_ARG;
+    if (!p || p->camera || p->photo_share || !id || id[0]<'a' || id[0]>'z' || strlen(id)>48) return ESP_ERR_INVALID_ARG;
     for (const char *s=id;*s;++s)
         if (!(*s>='a' && *s<='z') && !(*s>='0' && *s<='9') && *s!='_') return ESP_ERR_INVALID_ARG;
     strcpy(p->foreground_id,id);atomic_store(&p->input,0);atomic_store(&p->app_actions,0);

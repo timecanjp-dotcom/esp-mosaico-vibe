@@ -1,5 +1,6 @@
 #include "app_camera.h"
 #include "app_shell.h"
+#include "photo_share.h"
 #include "gsp_sim_bridge.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,6 +15,8 @@ static struct {
     app_camera_t camera;
     mosaico_media_v1 media;
     mosaico_camera_view last_view;
+    bool sharing,share_painted;
+    mosaico_photo_share_view share_view;
     uint16_t *pixels,*display[2];
     bool borrowed[2],leased,running,stopping,canvas_started,view_valid;
     uint8_t *jpeg;size_t jpeg_size;
@@ -102,6 +105,31 @@ static int show(void *p,const mosaico_camera_view *v)
     if(path) { FILE *f=fopen(path,"w");if(f) { fprintf(f,"{\"filter\":%u,\"saved\":%u,\"message\":%u}\n",v->filter,v->saved_count,v->message);fclose(f); } }
     return MOSAICO_OK;
 }
+static int open_share(void *p)
+{
+    (void)p;sim.sharing=true;sim.share_painted=false;
+    sim.share_view=(mosaico_photo_share_view){.state=MOSAICO_SHARE_HOTSPOT};
+    strcpy(sim.share_view.url,"http://192.168.4.1:8080/s/demo-passwordcdefdemo-passwordcdef/");
+    strcpy(sim.share_view.ssid,"Mosaico-Photo-demo");strcpy(sim.share_view.password,"demo-password");
+    strcpy(sim.share_view.address,"192.168.4.1:8080");
+    fprintf(stderr,"camera_sim: synthetic share QR only, no real Wi-Fi/HTTP server\n");
+    return MOSAICO_OK;
+}
+static int poll_share(void *p)
+{
+    (void)p;
+    if (!sim.share_painted) {
+        if (!photo_share_qr(sim.pixels,sim.share_view.url)) return MOSAICO_ERROR;
+        int result=present(NULL,sim.pixels);if(result!=MOSAICO_OK)return result;
+        sim.share_painted=true;
+    }
+    return app_shell_photo_share_view(sim.engine,&sim.share_view)==ESP_GSP_OK ? MOSAICO_OK : MOSAICO_ERROR;
+}
+static int close_share(void *p)
+{
+    (void)p;sim.sharing=false;sim.share_painted=false;sim.view_valid=false;
+    return app_shell_photo_share_hide(sim.engine)==ESP_GSP_OK ? MOSAICO_OK : MOSAICO_BUSY;
+}
 static int close_camera(void *p)
 {
     (void)p;if(sim.leased)return MOSAICO_BUSY;
@@ -136,7 +164,8 @@ esp_gsp_err_t gsp_bridge_app_init(esp_gsp_handle_t ui)
     strcpy(sim.directory,directory);if(mkdir(directory,0700)!=0 && access(directory,W_OK)!=0)return ESP_GSP_FAIL;
     sim.media=(mosaico_media_v1){.abi=1,.size=sizeof(sim.media),.open_camera=open_camera,
         .take_frame=take,.return_frame=returned,.present_frame=present,.encode_frame=encode,
-        .begin_file=begin,.write_file=write_file,.finish_file=finish,.free_bytes=space,.actions=actions,.show_camera=show,.close=close_camera};
+        .begin_file=begin,.write_file=write_file,.finish_file=finish,.free_bytes=space,.actions=actions,.show_camera=show,.close=close_camera,
+        .open_share=open_share,.poll_share=poll_share,.close_share=close_share};
     app_shell_platform_t platform={.open_mirror=open_app,.return_home=home,.read=read_snapshot,.time_ms=now,.app_action=action};
     int result=app_shell_create(ui,&platform,&sim.shell);if(result!=ESP_GSP_OK)return result;
     sim.timer=esp_gsp_timer_create(ui,50,tick,NULL);return sim.timer ? ESP_GSP_OK : ESP_GSP_ERR_NO_MEM;

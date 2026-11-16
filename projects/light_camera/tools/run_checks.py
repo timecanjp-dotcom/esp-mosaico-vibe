@@ -17,3 +17,18 @@ with tempfile.TemporaryDirectory(prefix='light-camera-tests-') as directory:
         binary=Path(directory)/name
         subprocess.run(common+flags+[str(APP/source) for source in sources]+['-o',str(binary)],check=True)
         subprocess.run([str(binary)],check=True)
+
+    share=ROOT/'projects/mosaico_shell/components/app_photo_share'
+    binary=Path(directory)/'share'
+    subprocess.run(common+['-I'+str(share/'include'),'-I'+str(share/'third_party'),
+        str(APP/'tests/test_photo_share.c'),str(share/'photo_share.c'),str(share/'photo_qr.c'),
+        str(share/'third_party/qrcodegen.c'),'-o',str(binary)],check=True)
+    subprocess.run([str(binary),str(Path(directory)/'photos')],check=True)
+
+    binary=Path(directory)/'share-host'
+    subprocess.run(common+['-DMOSAICO_SHARE_HOST_TEST','-I'+str(share/'include'),'-I'+str(share/'third_party'),
+        str(APP/'tests/test_photo_share_host.c'),
+        str(ROOT/'projects/mosaico_shell/components/app_platform/platform_photo_share.c'),
+        str(share/'photo_share.c'),str(share/'photo_qr.c'),str(share/'third_party/qrcodegen.c'),
+        '-o',str(binary)],check=True)
+    subprocess.run([str(binary)],check=True)

@@ -668,8 +668,8 @@
     {
       "type": "label",
       "parent": 59,
-      "x": 326,
-      "y": 17,
+      "x": 8,
+      "y": 338,
       "w": 140,
       "h": 34,
       "text": "原色",
@@ -702,7 +702,7 @@
       "bind": "camera_status",
       "fg_color": "#FAFAF7",
       "text_align": "center",
-      "font_charset": "准备拍照照片已保存空间不足写入失败未检测到摄像头请检查左侧模块再按快门重试0123456789 张"
+      "font_charset": "准备拍照照片已保存空间不足写入失败未检测到摄像头请检查左侧模块再按快门重试0123456789 张传输开启重试"
     },
     {
       "type": "button",
@@ -1128,6 +1128,175 @@
       "text_align": "center",
       "font_charset": "无法启动应用退出尚未完成状态不可读取请重试运行异常操作完成稍后",
       "fg_color": "#141615"
+    },
+    {
+      "type": "button",
+      "parent": 59,
+      "x": 326,
+      "y": 14,
+      "w": 140,
+      "h": 40,
+      "callback": "camera_share",
+      "bg_color": "#303431",
+      "radius": 10
+    },
+    {
+      "type": "label",
+      "parent": 100,
+      "x": 0,
+      "y": 0,
+      "w": 140,
+      "h": 40,
+      "text": "传到手机",
+      "font_size": 18,
+      "fg_color": "#FAFAF7",
+      "text_align": "center"
+    },
+    {
+      "type": "container",
+      "parent": 59,
+      "x": 0,
+      "y": 0,
+      "w": 480,
+      "h": 480,
+      "name": "photo_share_panel",
+      "bind": "photo_share_panel",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "parent": 102,
+      "x": 116,
+      "y": 0,
+      "w": 364,
+      "h": 62,
+      "bg_color": "#FFFFFF"
+    },
+    {
+      "type": "container",
+      "parent": 102,
+      "x": 0,
+      "y": 62,
+      "w": 480,
+      "h": 42,
+      "bg_color": "#FFFFFF"
+    },
+    {
+      "type": "container",
+      "parent": 102,
+      "x": 0,
+      "y": 348,
+      "w": 480,
+      "h": 132,
+      "bg_color": "#FFFFFF"
+    },
+    {
+      "type": "label",
+      "parent": 102,
+      "x": 128,
+      "y": 12,
+      "w": 336,
+      "h": 40,
+      "text": "传到手机",
+      "font_size": 24,
+      "fg_color": "#18241F",
+      "text_align": "center"
+    },
+    {
+      "type": "label",
+      "parent": 102,
+      "x": 8,
+      "y": 66,
+      "w": 464,
+      "h": 32,
+      "text": "连接下方热点 再扫码",
+      "font_size": 18,
+      "fg_color": "#18241F",
+      "text_align": "center",
+      "name": "share_status",
+      "bind": "share_status",
+      "font_charset": "连接下方热点再扫码正在请稍候手机切回同一失败可继续用下载 Wi-Fi"
+    },
+    {
+      "type": "label",
+      "parent": 102,
+      "x": 8,
+      "y": 350,
+      "w": 464,
+      "h": 24,
+      "text": "Mosaico-Photo-0000",
+      "font_size": 18,
+      "fg_color": "#18241F",
+      "text_align": "center",
+      "name": "share_ssid",
+      "bind": "share_ssid",
+      "font_charset": "Mosaico-Photo-demo-passwordcdef"
+    },
+    {
+      "type": "label",
+      "parent": 102,
+      "x": 8,
+      "y": 376,
+      "w": 160,
+      "h": 22,
+      "text": "热点密码",
+      "font_size": 16,
+      "fg_color": "#18241F",
+      "text_align": "center"
+    },
+    {
+      "type": "label",
+      "parent": 102,
+      "x": 168,
+      "y": 376,
+      "w": 304,
+      "h": 22,
+      "text": "000000000000",
+      "font_size": 18,
+      "fg_color": "#18241F",
+      "text_align": "center",
+      "name": "share_password",
+      "bind": "share_password",
+      "font_charset": "demo-passwordcdef"
+    },
+    {
+      "type": "label",
+      "parent": 102,
+      "x": 8,
+      "y": 400,
+      "w": 464,
+      "h": 22,
+      "text": "192.168.4.1:8080",
+      "font_size": 16,
+      "fg_color": "#18241F",
+      "text_align": "center",
+      "name": "share_address",
+      "bind": "share_address",
+      "font_charset": "0123456789.: 热点局域网"
+    },
+    {
+      "type": "button",
+      "parent": 102,
+      "x": 146,
+      "y": 430,
+      "w": 188,
+      "h": 38,
+      "callback": "camera_share",
+      "bg_color": "#196747",
+      "radius": 10
+    },
+    {
+      "type": "label",
+      "parent": 112,
+      "x": 0,
+      "y": 0,
+      "w": 188,
+      "h": 38,
+      "text": "返回拍照",
+      "font_size": 18,
+      "fg_color": "#FFFFFF",
+      "text_align": "center"
     }
   ]
 }

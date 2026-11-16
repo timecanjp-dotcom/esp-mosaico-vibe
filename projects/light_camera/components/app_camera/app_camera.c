@@ -8,7 +8,7 @@ int app_camera_start(app_camera_t *a,const mosaico_media_v1 *media)
     a->media=media;
     a->view.size=sizeof(mosaico_camera_view);a->view.filter=0;a->view.saved_count=0;
     a->view.message=MOSAICO_CAMERA_READY;a->next_frame_us=0;a->feedback_until_us=0;
-    a->available=false;a->shutter_pending=false;a->file_open=false;
+    a->available=false;a->shutter_pending=false;a->file_open=false;a->sharing=false;a->share_starting=false;a->share_closing=false;
     a->available=media->open_camera(media->context)==MOSAICO_OK;
     if (!a->available) a->view.message=MOSAICO_CAMERA_UNAVAILABLE;
     return show(a);
@@ -34,6 +34,37 @@ int app_camera_poll(app_camera_t *a,uint32_t buttons,uint64_t now)
 {
     const mosaico_media_v1 *m=a->media;
     uint32_t actions=m->actions(m->context);
+    if (actions&MOSAICO_ACTION_SHARE) {
+        a->shutter_pending=false;
+        if (a->sharing) a->share_closing=true;
+        else if (!a->file_open && m->size>=offsetof(mosaico_media_v1,close_share)+sizeof(m->close_share)
+                && m->open_share && m->poll_share && m->close_share) {
+            a->sharing=true;a->share_starting=true;
+        } else a->view.message=MOSAICO_CAMERA_SHARE_ERROR;
+    }
+    if (a->share_closing) {
+        if (m->close_share(m->context)!=MOSAICO_OK) return MOSAICO_OK;
+        a->sharing=false;a->share_starting=false;a->share_closing=false;a->next_frame_us=0;
+        a->available=m->open_camera(m->context)==MOSAICO_OK;
+        if (!a->available) a->view.message=MOSAICO_CAMERA_UNAVAILABLE;
+        return show(a);
+    }
+    if (a->sharing) {
+        if (a->share_starting) {
+            /* Release the sensor/JPEG/display before Wi-Fi takes memory. */
+            if (m->close(m->context)!=MOSAICO_OK) return MOSAICO_OK;
+            a->available=false;a->share_starting=false;
+            if (m->open_share(m->context)!=MOSAICO_OK) {
+                a->share_closing=true;a->view.message=MOSAICO_CAMERA_SHARE_ERROR;
+                return MOSAICO_OK;
+            }
+        }
+        int shared=m->poll_share(m->context);
+        if (shared==MOSAICO_ERROR) {
+            a->share_closing=true;a->view.message=MOSAICO_CAMERA_SHARE_ERROR;
+        }
+        return MOSAICO_OK;
+    }
     /* SINGLE_CLICK is a resolved gesture; DOUBLE_CLICK must never also shoot. */
     if (buttons&MOSAICO_INPUT_DOUBLE_CLICK) actions|=MOSAICO_ACTION_FILTER;
     else if (buttons&MOSAICO_INPUT_CLICK) actions|=MOSAICO_ACTION_SHUTTER;
@@ -74,6 +105,10 @@ int app_camera_stop(app_camera_t *a)
 {
     if (!a || !a->media) return MOSAICO_OK;
     a->shutter_pending=false;
+    if (a->sharing || a->share_closing) {
+        if (a->media->close_share(a->media->context)!=MOSAICO_OK) return MOSAICO_BUSY;
+        a->sharing=false;a->share_starting=false;a->share_closing=false;
+    }
     if (a->file_open) {
         if (a->media->finish_file(a->media->context,0)!=MOSAICO_OK) return MOSAICO_BUSY;
         a->file_open=false;

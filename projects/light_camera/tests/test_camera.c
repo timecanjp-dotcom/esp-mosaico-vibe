@@ -16,6 +16,8 @@ typedef struct {
     uint32_t actions,space;
     int open_result,take_result,present_result,write_result,finish_result,close_result;
     bool leased;
+    unsigned share_opens,share_polls,share_closes;
+    int share_open_result,share_close_result;
     mosaico_camera_view view;
 } fixture_t;
 static fixture_t *f;
@@ -51,6 +53,9 @@ static int close_platform(void *p) { (void)p;return MOSAICO_OK; }
 static uint32_t buttons(void *p) { (void)p;return 0; }
 static uint64_t clock_us(void *p) { (void)p;return 0; }
 static int publish(void *p,const mosaico_app_v2 *descriptor) { (void)p;f->descriptor=descriptor;return MOSAICO_OK; }
+static int open_share(void *p) { (void)p;++f->share_opens;return f->share_open_result; }
+static int poll_share(void *p) { (void)p;++f->share_polls;return MOSAICO_OK; }
+static int close_share(void *p) { (void)p;++f->share_closes;return f->share_close_result; }
 static void reset(void)
 {
     uint16_t *pixels=f->pixels;memset(f,0,sizeof(*f));f->pixels=pixels;f->space=2000000;
@@ -96,6 +101,28 @@ static void controller_tests(void)
     assert(app_camera_stop(&app)==MOSAICO_BUSY);f->close_result=0;assert(app_camera_stop(&app)==0);
     for(unsigned i=0;i<100;++i) { assert(app_camera_start(&app,&f->media)==0);assert(app_camera_stop(&app)==0); }
 }
+static void transfer_tests(void)
+{
+    app_camera_t app;reset();
+    assert(app_camera_start(&app,&f->media)==0);
+    f->actions=MOSAICO_ACTION_SHARE;
+    assert(app_camera_poll(&app,0,0)==0 && f->view.message==MOSAICO_CAMERA_SHARE_ERROR);
+    f->media.open_share=open_share;f->media.poll_share=poll_share;f->media.close_share=close_share;
+    f->actions=MOSAICO_ACTION_SHARE;
+    assert(app_camera_poll(&app,0,100000)==0 && app.sharing && f->share_opens==1);
+    unsigned shots=f->shots;
+    assert(app_camera_poll(&app,MOSAICO_INPUT_CLICK,200000)==0 && f->shots==shots);
+    f->share_close_result=MOSAICO_BUSY;f->actions=MOSAICO_ACTION_SHARE;
+    assert(app_camera_poll(&app,0,300000)==0 && app.share_closing);
+    assert(app_camera_stop(&app)==MOSAICO_BUSY && f->closes==1);
+    f->share_close_result=0;
+    assert(app_camera_poll(&app,0,400000)==0 && !app.sharing);
+    assert(app_camera_poll(&app,MOSAICO_INPUT_CLICK,500000)==0 && f->shots==shots+1);
+    f->share_open_result=MOSAICO_ERROR;f->share_close_result=MOSAICO_BUSY;f->actions=MOSAICO_ACTION_SHARE;
+    assert(app_camera_poll(&app,0,600000)==0 && app.share_closing);
+    f->share_close_result=0;assert(app_camera_stop(&app)==0);
+    assert(!app.sharing && f->share_closes>=4);
+}
 static void abi_tests(void)
 {
     reset();char *argv[]={(char *)&f->host};
@@ -122,6 +149,6 @@ static void conversion_tests(void)
 int main(void)
 {
     f=calloc(1,sizeof(*f));assert(f);f->pixels=malloc(CAMERA_PIXELS*sizeof(uint16_t));assert(f->pixels);
-    controller_tests();abi_tests();conversion_tests();free(f->pixels);free(f);
+    controller_tests();transfer_tests();abi_tests();conversion_tests();free(f->pixels);free(f);
     puts("camera: ABI, filters, shutter gestures, capture/save, retry, storage-full and lifecycle checks passed");
 }

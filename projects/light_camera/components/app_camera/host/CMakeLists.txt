@@ -7,9 +7,13 @@ endif()
 add_subdirectory("${ESP_GSP_COMPONENT_DIR}/tools/sim_bridge" sim_bridge)
 gsp_add_backend(camera_backend
     SOURCES ../app_camera.c ../camera_filter.c platform_pc.c native_jpeg.c
+        "${WORKSPACE}/projects/mosaico_shell/components/app_photo_share/photo_qr.c"
+        "${WORKSPACE}/projects/mosaico_shell/components/app_photo_share/third_party/qrcodegen.c"
         "${WORKSPACE}/projects/mosaico_shell/components/app_shell/app_shell.c"
         "${WORKSPACE}/projects/mosaico_shell/components/app_navigation/app_navigation.c"
-    INCLUDE_DIRECTORIES ../include "${WORKSPACE}/development/app-container/sdk"
+    INCLUDE_DIRECTORIES ../include
+        "${WORKSPACE}/projects/mosaico_shell/components/app_photo_share/include"
+        "${WORKSPACE}/projects/mosaico_shell/components/app_photo_share/third_party" "${WORKSPACE}/development/app-container/sdk"
         "${WORKSPACE}/projects/mosaico_shell/components/app_shell/include"
         "${WORKSPACE}/projects/mosaico_shell/components/app_navigation/include"
     SCENES ../ui/main.json)

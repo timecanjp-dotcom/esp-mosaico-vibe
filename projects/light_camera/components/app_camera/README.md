@@ -12,3 +12,10 @@ The instance owns state; filters allocate nothing; frame/JPEG buffers remain hos
 
 `host/` is a macOS adapter for synthetic-camera simulation, not a device driver or real-camera test.
 See the application README for current build/validation limitations and deployment requirements.
+
+The optional media tail supplies open_share/poll_share/close_share. On SHARE the
+controller drains the camera first, then delegates host-only transfer. Buttons
+cannot shoot/change filters during sharing. Closing transfer retries until HTTP
+and display are drained, then reopens the sensor and restores the same filter.
+If the host has only the original media prefix, capture still works and SHARE
+shows an unavailable message. stop closes transfer before the base media service.

@@ -84,7 +84,8 @@ static void event(esp_gsp_handle_t ui, const esp_gsp_event_t *event, void *conte
     if (s->snapshot.page==SHELL_WAITING && s->platform.app_action) {
         uint32_t action=gsp_shell_event_is_camera_shutter(event) ? MOSAICO_ACTION_SHUTTER
             : gsp_shell_event_is_camera_filter_next(event) ? MOSAICO_ACTION_FILTER
-            : gsp_shell_event_is_camera_previous(event) ? MOSAICO_ACTION_PREVIOUS : 0;
+            : gsp_shell_event_is_camera_previous(event) ? MOSAICO_ACTION_PREVIOUS
+            : gsp_shell_event_is_camera_share(event) ? MOSAICO_ACTION_SHARE : 0;
         if (action) { s->platform.app_action(s->platform.context,action);return; }
     }
     if (s->platform.manage) {
@@ -174,8 +175,8 @@ esp_gsp_err_t app_shell_destroy(app_shell_handle_t *handle)
 esp_gsp_err_t app_shell_camera_view(esp_gsp_handle_t ui,const mosaico_camera_view *v)
 {
     static const char *filters[]={"原色","黑白","暖色","冷色","复古"};
-    static const char *messages[]={"准备拍照","照片已保存","空间不足","写入失败","未检测到摄像头 请检查左侧模块"};
-    if (!ui || !v || v->filter>=5 || v->message>=5) return ESP_GSP_ERR_INVALID_ARG;
+    static const char *messages[]={"准备拍照","照片已保存","空间不足","写入失败","未检测到摄像头 请检查左侧模块","传输未开启 请重试"};
+    if (!ui || !v || v->filter>=5 || v->message>=6) return ESP_GSP_ERR_INVALID_ARG;
     esp_gsp_err_t result=gsp_shell_camera_filter_set_text(ui,filters[v->filter]);
     if (result==ESP_GSP_OK) result=gsp_shell_camera_status_set_text(ui,messages[v->message]);
     if (result==ESP_GSP_OK) result=gsp_shell_camera_controls_set_visible(ui,true);
@@ -184,5 +185,24 @@ esp_gsp_err_t app_shell_camera_view(esp_gsp_handle_t ui,const mosaico_camera_vie
 }
 esp_gsp_err_t app_shell_camera_hide(esp_gsp_handle_t ui)
 {
+    if (app_shell_photo_share_hide(ui)!=ESP_GSP_OK) return ESP_GSP_ERR_INVALID_ARG;
     return gsp_shell_camera_controls_set_visible(ui,false);
+}
+
+esp_gsp_err_t app_shell_photo_share_view(esp_gsp_handle_t ui,const mosaico_photo_share_view *v)
+{
+    static const char *states[]={"连接下方热点 再扫码","正在连接 请稍候","手机切回同一 Wi-Fi 再扫码","连接失败 可继续用热点下载"};
+    if (!v || v->state>=4) return ESP_GSP_ERR_INVALID_ARG;
+    esp_gsp_err_t result=gsp_shell_share_status_set_text(ui,states[v->state]);
+    if (result==ESP_GSP_OK) result=gsp_shell_share_ssid_set_text(ui,v->ssid);
+    if (result==ESP_GSP_OK) result=gsp_shell_share_password_set_text(ui,v->password);
+    if (result==ESP_GSP_OK) result=gsp_shell_share_address_set_text(ui,v->address);
+    if (result==ESP_GSP_OK) result=gsp_shell_camera_controls_set_visible(ui,true);
+    if (result==ESP_GSP_OK) result=gsp_shell_video_visible_set_visible(ui,true);
+    if (result==ESP_GSP_OK) result=gsp_shell_photo_share_panel_set_visible(ui,true);
+    return result;
+}
+esp_gsp_err_t app_shell_photo_share_hide(esp_gsp_handle_t ui)
+{
+    return gsp_shell_photo_share_panel_set_visible(ui,false);
 }

@@ -10,6 +10,7 @@
 #include "bsp/button.h"
 #include "mosaico_media_v1.h"
 typedef struct platform_camera platform_camera_t;
+typedef struct platform_photo_share platform_photo_share_t;
 #include <stdatomic.h>
 enum { PLATFORM_MAX_BYTES=262144, PLATFORM_RGB_BYTES=480*480*2 };
 typedef struct { uint8_t *bytes;size_t size; } platform_upload_t;
@@ -21,6 +22,7 @@ struct app_platform {
     mosaico_platform_v1 services;
     mosaico_media_v1 media;
     platform_camera_t *camera;
+    platform_photo_share_t *photo_share;
     char foreground_id[49];
     atomic_uint app_actions;
     esp_gsp_handle_t ui;
@@ -57,3 +59,7 @@ int platform_error(app_platform_t *,const char *stage,esp_err_t error);
 
 void platform_camera_services(app_platform_t *p);
 int platform_camera_close(void *context);
+
+int platform_photo_share_open(void *);
+int platform_photo_share_poll(void *);
+int platform_photo_share_close(void *);
