@@ -44,3 +44,5 @@ See [Mosaico Screen implementation and validation status](iphone-screen.md) for 
 - [相机版容器体积优化](container-size-optimization.md)
 
 - [相机配套容器正式构建记录](camera-build-verified-20261116.md)
+
+- [相机配套容器升级与 App 安装](light-camera-deployment.md)
