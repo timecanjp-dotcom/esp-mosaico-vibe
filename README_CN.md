@@ -41,6 +41,38 @@ GSP 预览与设备使用相同的可移植 C UI 和 GSP 1.5.1 场景。
 只有完整分区表和资源一致的代码更新才使用 `iris app-update`。
 设备操作统一经过产品 CLI。
 
+## 构建拼格台固件
+
+先安装 Git、Python 3.10+、CMake 和 Ninja，并确保终端能运行这些命令。
+在一个空目录中用 Bash 执行以下步骤。macOS 上如果 Python 下载时报证书验证错误，
+在当前构建终端中将 `SSL_CERT_FILE` 和 `REQUESTS_CA_BUNDLE` 都设置为
+`/etc/ssl/cert.pem`，使用系统 CA 证书。
+
+```bash
+git clone --branch tilerelay --single-branch https://github.com/timecanjp-dotcom/esp-mosaico-vibe.git
+git -C esp-mosaico-vibe submodule update --init submodule/esp-mosaico-utils
+
+git init esp-idf
+git -C esp-idf remote add origin https://github.com/espressif/esp-idf.git
+git -C esp-idf fetch --depth=1 origin 7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe
+git -C esp-idf checkout --detach FETCH_HEAD
+git -C esp-idf submodule update --init --recursive --depth=1 --jobs 8
+
+export IDF_TOOLS_PATH="$PWD/.esp-idf-tools"
+./esp-idf/install.sh esp32s31
+. ./esp-idf/export.sh
+
+cd esp-mosaico-vibe
+helper=submodule/esp-mosaico-utils/mosaico-tools/skills/idf-low-noise-build/scripts/idf_low_noise_build.py
+python3 "$helper" --project projects/mosaico_shell doctor
+python3 "$helper" --project projects/mosaico_shell build
+```
+
+构建成功后，固件位于 `projects/mosaico_shell/build/mosaico_shell.bin`。
+构建过程会下载固定版本的 GSP 编译器和 Espressif 组件仓库依赖。
+以上步骤生成默认的 ESP32-S31 固件。社区预装版还需应用包，详见
+[存储组件说明](projects/mosaico_shell/components/app_storage/README.md)。
+
 ## 工作区职责
 
 | 仓库 | 维护内容 |

@@ -1,7 +1,7 @@
 #include "app_shell.h"
 #include "bundle_gsp.h"
 
-#ifdef CONFIG_BT_A2DP_ENABLE
+#ifdef MOSAICO_COMPRESSED_SHELL_BUNDLE
 #include "esp_heap_caps.h"
 #include "zlib.h"
 #include <string.h>
@@ -11,7 +11,7 @@ esp_err_t app_shell_bundle_config(esp_gsp_config_t *config)
 {
     if (!config) return ESP_ERR_INVALID_ARG;
     *config = gsp_bundle_config();
-#ifdef CONFIG_BT_A2DP_ENABLE
+#ifdef MOSAICO_COMPRESSED_SHELL_BUNDLE
     uint32_t size;
     if (config->bundle_size <= sizeof(size)) return ESP_ERR_INVALID_SIZE;
     memcpy(&size, config->bundle, sizeof(size));

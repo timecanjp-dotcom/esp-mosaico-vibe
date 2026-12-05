@@ -44,6 +44,40 @@ then `python mosaico.py iris system-update --project projects/my_app`.
 Use `iris app-update` only for code changes with the same complete partition table
 and resources. Device operations always go through the product CLI.
 
+## Build TileRelay firmware
+
+Install Git, Python 3.10+, CMake, and Ninja and put them on your PATH. Run the
+following commands in Bash from an empty working directory. On macOS, if
+Python reports a certificate verification error, use the system CA bundle by
+setting `SSL_CERT_FILE=/etc/ssl/cert.pem` and
+`REQUESTS_CA_BUNDLE=/etc/ssl/cert.pem` in the build shell.
+
+```bash
+git clone --branch tilerelay --single-branch https://github.com/timecanjp-dotcom/esp-mosaico-vibe.git
+git -C esp-mosaico-vibe submodule update --init submodule/esp-mosaico-utils
+
+git init esp-idf
+git -C esp-idf remote add origin https://github.com/espressif/esp-idf.git
+git -C esp-idf fetch --depth=1 origin 7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe
+git -C esp-idf checkout --detach FETCH_HEAD
+git -C esp-idf submodule update --init --recursive --depth=1 --jobs 8
+
+export IDF_TOOLS_PATH="$PWD/.esp-idf-tools"
+./esp-idf/install.sh esp32s31
+. ./esp-idf/export.sh
+
+cd esp-mosaico-vibe
+helper=submodule/esp-mosaico-utils/mosaico-tools/skills/idf-low-noise-build/scripts/idf_low_noise_build.py
+python3 "$helper" --project projects/mosaico_shell doctor
+python3 "$helper" --project projects/mosaico_shell build
+```
+
+A successful build writes `projects/mosaico_shell/build/mosaico_shell.bin`.
+The build downloads the pinned GSP compiler and Espressif Registry components.
+This builds the default ESP32-S31 firmware. The optional community image
+with preinstalled apps requires an additional app bundle described in the
+[storage component README](projects/mosaico_shell/components/app_storage/README.md).
+
 ## Workspace ownership
 
 | Repository | Maintains |

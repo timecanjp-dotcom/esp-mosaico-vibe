@@ -3,6 +3,8 @@
 Created with `python mosaico.py project init my_app`.
 The same GSP 1.5.1 scene and portable C UI run on PC and ESP-Mosaico.
 
+[Build the TileRelay firmware from a fresh checkout](../../README.md#build-tilerelay-firmware).
+
 From the workspace root:
 
 ```sh
