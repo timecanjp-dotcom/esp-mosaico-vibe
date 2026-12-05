@@ -74,9 +74,21 @@ python3 "$helper" --project projects/mosaico_shell build
 
 A successful build writes `projects/mosaico_shell/build/mosaico_shell.bin`.
 The build downloads the pinned GSP compiler and Espressif Registry components.
-This builds the default ESP32-S31 firmware. The optional community image
-with preinstalled apps requires an additional app bundle described in the
-[storage component README](projects/mosaico_shell/components/app_storage/README.md).
+This builds the default ESP32-S31 firmware.
+
+### Build the six-app preinstalled firmware
+
+With the same ESP-IDF environment active, run this from the repository root.
+Use a new output directory for each build.
+
+```bash
+bash development/app-container/tools/build_bundled_firmware.sh "$PWD/build-six-apps"
+```
+
+The script compiles Hourglass, Light Camera, Mirror, Motion Camera, Online
+Radio, and Voice Recorder from source. It writes `build-six-apps/TileRelay-Board-Apps.zip`
+and `build-six-apps/firmware/mosaico_shell.bin`. The firmware uses the standard
+4 MiB application partition. See [first-boot installation](projects/mosaico_shell/components/app_storage/README.md).
 
 ## Workspace ownership
 

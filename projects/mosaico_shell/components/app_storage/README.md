@@ -15,7 +15,8 @@ This runs at boot before package writers and UI callbacks. There is no live
 unmount or generic format API. If mounting still fails after a format, the boot
 reports the error without trying a second format.
 
-Community builds set `-D MOSAICO_BUNDLED_APPS=/path/to/TileRelay-Board-Apps.zip`.
+Use the [six-app build instructions](../../../../README.md#build-the-six-app-preinstalled-firmware) to build the apps and bundle from source.
+The build script sets `MOSAICO_BUNDLED_APPS` to the generated archive.
 The build validates the six packages and embeds their compressed bytes in the application
 image. After mount, the container validates and activates missing apps through app_store
 before starting the desktop. Existing app directories are preserved, including retained

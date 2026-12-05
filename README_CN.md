@@ -70,8 +70,20 @@ python3 "$helper" --project projects/mosaico_shell build
 
 构建成功后，固件位于 `projects/mosaico_shell/build/mosaico_shell.bin`。
 构建过程会下载固定版本的 GSP 编译器和 Espressif 组件仓库依赖。
-以上步骤生成默认的 ESP32-S31 固件。社区预装版还需应用包，详见
-[存储组件说明](projects/mosaico_shell/components/app_storage/README.md)。
+以上步骤生成默认的 ESP32-S31 固件。
+
+### 构建六应用预装固件
+
+保持上面激活的 ESP-IDF 环境，在仓库根目录运行。每次构建使用新的输出目录。
+
+```bash
+bash development/app-container/tools/build_bundled_firmware.sh "$PWD/build-six-apps"
+```
+
+脚本从源码编译像素沙漏、光影相机、映屏、感应相机、在线收音机和录音机，
+生成 `build-six-apps/TileRelay-Board-Apps.zip` 和
+`build-six-apps/firmware/mosaico_shell.bin`。固件沿用 4 MiB 应用分区。
+应用在设备首次启动时写入存储，详见[存储组件说明](projects/mosaico_shell/components/app_storage/README.md)。
 
 ## 工作区职责
 
