@@ -6,12 +6,14 @@ if(NOT ESP_GSP_COMPONENT_DIR)
 endif()
 add_subdirectory("${ESP_GSP_COMPONENT_DIR}/tools/sim_bridge" sim_bridge)
 gsp_add_backend(camera_backend
-    SOURCES ../app_camera.c ../camera_filter.c platform_pc.c native_jpeg.c
+    SOURCES "${WORKSPACE}/projects/mosaico_shell/components/app_platform/platform_photo_review.c"
+        "${WORKSPACE}/projects/mosaico_shell/components/app_photo_share/photo_share.c"
+        "${WORKSPACE}/development/app-container/recorder/recorder_filename.c"
+        ../app_camera.c ../app_camera_ui.c ../camera_filter.c platform_pc.c native_jpeg.c
         "${WORKSPACE}/projects/mosaico_shell/components/app_photo_share/photo_qr.c"
         "${WORKSPACE}/projects/mosaico_shell/components/app_photo_share/third_party/qrcodegen.c"
-        "${WORKSPACE}/projects/mosaico_shell/components/app_shell/app_shell.c"
-        "${WORKSPACE}/projects/mosaico_shell/components/app_navigation/app_navigation.c"
-    INCLUDE_DIRECTORIES ../include
+    INCLUDE_DIRECTORIES . "${WORKSPACE}/projects/mosaico_shell/components/app_platform/private" ../include
+        "${WORKSPACE}/development/app-container/recorder"
         "${WORKSPACE}/projects/mosaico_shell/components/app_photo_share/include"
         "${WORKSPACE}/projects/mosaico_shell/components/app_photo_share/third_party" "${WORKSPACE}/development/app-container/sdk"
         "${WORKSPACE}/projects/mosaico_shell/components/app_shell/include"
@@ -22,3 +24,13 @@ if(APPLE)
 else()
     message(FATAL_ERROR "This simulator JPEG adapter requires macOS ImageIO; device uses ESP-IDF JPEG.")
 endif()
+
+target_compile_definitions(camera_backend PRIVATE MOSAICO_REVIEW_NATIVE=1)
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_custom_target(camera_ui_ids
+    COMMAND "${Python3_EXECUTABLE}" "${WORKSPACE}/projects/light_camera/tools/prepare_ui.py"
+        --api "${CMAKE_CURRENT_BINARY_DIR}/camera_backend_assets/bundle_gsp.api.json" --output "${CMAKE_CURRENT_BINARY_DIR}"
+    DEPENDS camera_backend_bundle VERBATIM)
+add_dependencies(camera_backend camera_ui_ids)
+target_include_directories(camera_backend PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")

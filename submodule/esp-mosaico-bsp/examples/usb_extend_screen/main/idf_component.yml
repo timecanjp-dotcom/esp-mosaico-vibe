@@ -1,0 +1,12 @@
+dependencies:
+  idf:
+    version: ">=5.5"
+
+  esp-mosaico-bsp:
+    path: ../../../components/esp-mosaico-bsp
+
+  espressif/tinyusb:
+    version: "*"
+
+  espressif/usb_device_uac:
+    version: "1.3.1"

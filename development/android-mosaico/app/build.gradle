@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application' version '9.3.1'
+}
+
+android {
+    namespace 'dev.mosaico.companion'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'dev.mosaico.companion'
+        minSdk 29
+        targetSdk 35
+        versionCode 12
+        versionName '0.6.6'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

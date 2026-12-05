@@ -1,0 +1,517 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2869C2B8BF005A2063F5007B /* Shared/ScreenConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EE2DAEAFEE8340A7E4673FA /* Shared/ScreenConfig.swift */; };
+		80DDE975FA4AB8B2F4EE0739 /* ScreenBroadcast/SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45871A9C8C1F89DA22820CAD /* ScreenBroadcast/SampleHandler.swift */; };
+		AA1100000000000000000001 /* MosaicoScreen/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA1100000000000000000002 /* MosaicoScreen/Assets.xcassets */; };
+		ACEC359A02FE3F535A31F8A7 /* MosaicoScreen/MosaicoScreenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3E9956C8BF471EFC9F25B1A /* MosaicoScreen/MosaicoScreenApp.swift */; };
+		B06F4C3194C984CE3E5DEF37 /* Shared/ScreenConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EE2DAEAFEE8340A7E4673FA /* Shared/ScreenConfig.swift */; };
+		E30CCE6FD3D342DB3A7301CF /* ScreenBroadcast.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 660E1683669F5BBB05B4F793 /* ScreenBroadcast.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DDCCC8A4F5B01C567F2E5E43 /* MosaicoScreen/RecordingModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = C970ACB87C8A034139EE0BD4 /* MosaicoScreen/RecordingModule.swift */; };
+		8F98F4412AE38861769DC19D /* MosaicoScreen/CameraPhotoModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8512180DC4C3316931BE69A9 /* MosaicoScreen/CameraPhotoModule.swift */; };
+		A5A62F751113495CDEB4F466 /* MosaicoScreen/CameraAlbum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89E2D6A0265C2F7C075E61B8 /* MosaicoScreen/CameraAlbum.swift */; };
+		81CF828F23412C98091588D4 /* MosaicoScreen/BoardWiFi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01FF8FF1568D507ED218AE0D /* MosaicoScreen/BoardWiFi.swift */; };
+		8AA453EB99515763ADFD9108 /* MosaicoScreen/RadioStations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98911489B0A6B444BE8DCEC0 /* MosaicoScreen/RadioStations.swift */; };
+		468A1E1257522BE09B5D8928 /* MosaicoScreen/RecordingImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 999F65AC4BA8416D61190033 /* MosaicoScreen/RecordingImport.swift */; };
+		2B5641A5986393C6BB7C42A7 /* MosaicoScreen/RecordingIntelligence.swift in Sources */ = {isa = PBXBuildFile; fileRef = C80ACCB179A1F5E082675D61 /* MosaicoScreen/RecordingIntelligence.swift */; };
+		A0F100000000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A0F100000000000000000011 /* InfoPlist.strings */; };
+		A0F100000000000000000002 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A0F100000000000000000011 /* InfoPlist.strings */; };
+		A0F100000000000000000003 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A0F100000000000000000012 /* Localizable.strings */; };
+		A0F100000000000000000004 /* MosaicoScreen/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A0F100000000000000000014 /* MosaicoScreen/PrivacyInfo.xcprivacy */; };
+		A0F100000000000000000005 /* ScreenBroadcast/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A0F100000000000000000015 /* ScreenBroadcast/PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		20671DCE5235A5CAC836525D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 244210E48437B6556980A702 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7327966A4408A995483DE644;
+			remoteInfo = ScreenBroadcast;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8453246AEDC35B740D0932E3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E30CCE6FD3D342DB3A7301CF /* ScreenBroadcast.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		3EE2DAEAFEE8340A7E4673FA /* Shared/ScreenConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/ScreenConfig.swift; sourceTree = "<group>"; };
+		45871A9C8C1F89DA22820CAD /* ScreenBroadcast/SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenBroadcast/SampleHandler.swift; sourceTree = "<group>"; };
+		660E1683669F5BBB05B4F793 /* ScreenBroadcast.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = ScreenBroadcast.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		81EA81D282A15055A1CB37F2 /* MosaicoScreen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = MosaicoScreen.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA1100000000000000000002 /* MosaicoScreen/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = MosaicoScreen/Assets.xcassets; sourceTree = "<group>"; };
+		DDF8ADEFC2A08A1446C2798B /* ScreenBroadcast/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = ScreenBroadcast/Info.plist; sourceTree = "<group>"; };
+		E3E9956C8BF471EFC9F25B1A /* MosaicoScreen/MosaicoScreenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MosaicoScreen/MosaicoScreenApp.swift; sourceTree = "<group>"; };
+		FC12D1ADD42420E8CCE3759A /* MosaicoScreen/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = MosaicoScreen/Info.plist; sourceTree = "<group>"; };
+		C970ACB87C8A034139EE0BD4 /* MosaicoScreen/RecordingModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MosaicoScreen/RecordingModule.swift; sourceTree = "<group>"; };
+		8512180DC4C3316931BE69A9 /* MosaicoScreen/CameraPhotoModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MosaicoScreen/CameraPhotoModule.swift; sourceTree = "<group>"; };
+		89E2D6A0265C2F7C075E61B8 /* MosaicoScreen/CameraAlbum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MosaicoScreen/CameraAlbum.swift; sourceTree = "<group>"; };
+		01FF8FF1568D507ED218AE0D /* MosaicoScreen/BoardWiFi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MosaicoScreen/BoardWiFi.swift; sourceTree = "<group>"; };
+		98911489B0A6B444BE8DCEC0 /* MosaicoScreen/RadioStations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MosaicoScreen/RadioStations.swift; sourceTree = "<group>"; };
+		999F65AC4BA8416D61190033 /* MosaicoScreen/RecordingImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MosaicoScreen/RecordingImport.swift; sourceTree = "<group>"; };
+		C80ACCB179A1F5E082675D61 /* MosaicoScreen/RecordingIntelligence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MosaicoScreen/RecordingIntelligence.swift; sourceTree = "<group>"; };
+		A0F100000000000000000014 /* MosaicoScreen/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = MosaicoScreen/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A0F100000000000000000015 /* ScreenBroadcast/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = ScreenBroadcast/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A0F100000000000000000021 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = Shared/en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A0F100000000000000000022 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "Shared/zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		A0F100000000000000000023 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = MosaicoScreen/en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A0F100000000000000000024 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "MosaicoScreen/zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		11E058FF7BF1DFEDBE8517C0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		60304DCA1DCD8262E7CA9716 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A3E27B8CA818264D75C8D81 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				81EA81D282A15055A1CB37F2 /* MosaicoScreen.app */,
+				660E1683669F5BBB05B4F793 /* ScreenBroadcast.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A0282CDBEE91B0AC00351D03 = {
+			isa = PBXGroup;
+			children = (
+				3EE2DAEAFEE8340A7E4673FA /* Shared/ScreenConfig.swift */,
+				E3E9956C8BF471EFC9F25B1A /* MosaicoScreen/MosaicoScreenApp.swift */,
+				C80ACCB179A1F5E082675D61 /* MosaicoScreen/RecordingIntelligence.swift */,
+				999F65AC4BA8416D61190033 /* MosaicoScreen/RecordingImport.swift */,
+				C970ACB87C8A034139EE0BD4 /* MosaicoScreen/RecordingModule.swift */,
+				8512180DC4C3316931BE69A9 /* MosaicoScreen/CameraPhotoModule.swift */,
+				89E2D6A0265C2F7C075E61B8 /* MosaicoScreen/CameraAlbum.swift */,
+				01FF8FF1568D507ED218AE0D /* MosaicoScreen/BoardWiFi.swift */,
+				98911489B0A6B444BE8DCEC0 /* MosaicoScreen/RadioStations.swift */,
+				45871A9C8C1F89DA22820CAD /* ScreenBroadcast/SampleHandler.swift */,
+				A0F100000000000000000011 /* InfoPlist.strings */,
+				A0F100000000000000000012 /* Localizable.strings */,
+				A0F100000000000000000014 /* MosaicoScreen/PrivacyInfo.xcprivacy */,
+				A0F100000000000000000015 /* ScreenBroadcast/PrivacyInfo.xcprivacy */,
+				FC12D1ADD42420E8CCE3759A /* MosaicoScreen/Info.plist */,
+				DDF8ADEFC2A08A1446C2798B /* ScreenBroadcast/Info.plist */,
+				0A3E27B8CA818264D75C8D81 /* Products */,
+				F5AEEB1230AA877900D38B63 /* Recovered References */,
+			);
+			sourceTree = "<group>";
+		};
+		F5AEEB1230AA877900D38B63 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				AA1100000000000000000002 /* MosaicoScreen/Assets.xcassets */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6B31EA97D87C85C84F6FDDFD /* MosaicoScreen */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D7783132E1BE64CC66FCC87D /* Build configuration list for PBXNativeTarget "MosaicoScreen" */;
+			buildPhases = (
+				35DE79E52381074B410675B1 /* Sources */,
+				AA1100000000000000000003 /* Resources */,
+				60304DCA1DCD8262E7CA9716 /* Frameworks */,
+				8453246AEDC35B740D0932E3 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				829A90B79357FE93CBF89567 /* PBXTargetDependency */,
+			);
+			name = MosaicoScreen;
+			productName = MosaicoScreen;
+			productReference = 81EA81D282A15055A1CB37F2 /* MosaicoScreen.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7327966A4408A995483DE644 /* ScreenBroadcast */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 75ECB435B4B5A76FDA76B603 /* Build configuration list for PBXNativeTarget "ScreenBroadcast" */;
+			buildPhases = (
+				8E56B5B81B266690B8C3ECAF /* Sources */,
+				A0F100000000000000000013 /* Resources */,
+				11E058FF7BF1DFEDBE8517C0 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ScreenBroadcast;
+			productName = ScreenBroadcast;
+			productReference = 660E1683669F5BBB05B4F793 /* ScreenBroadcast.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		244210E48437B6556980A702 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					6B31EA97D87C85C84F6FDDFD = {
+						SystemCapabilities = {
+							com.apple.HotspotConfiguration = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = DF10D92617D0252A0BF9C919 /* Build configuration list for PBXProject "MosaicoScreen" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = A0282CDBEE91B0AC00351D03;
+			productRefGroup = 0A3E27B8CA818264D75C8D81 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6B31EA97D87C85C84F6FDDFD /* MosaicoScreen */,
+				7327966A4408A995483DE644 /* ScreenBroadcast */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA1100000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA1100000000000000000001 /* MosaicoScreen/Assets.xcassets in Resources */,
+				A0F100000000000000000001 /* InfoPlist.strings in Resources */,
+				A0F100000000000000000003 /* Localizable.strings in Resources */,
+				A0F100000000000000000004 /* MosaicoScreen/PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0F100000000000000000013 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0F100000000000000000002 /* InfoPlist.strings in Resources */,
+				A0F100000000000000000005 /* ScreenBroadcast/PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		35DE79E52381074B410675B1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2869C2B8BF005A2063F5007B /* Shared/ScreenConfig.swift in Sources */,
+				ACEC359A02FE3F535A31F8A7 /* MosaicoScreen/MosaicoScreenApp.swift in Sources */,
+				2B5641A5986393C6BB7C42A7 /* MosaicoScreen/RecordingIntelligence.swift in Sources */,
+				468A1E1257522BE09B5D8928 /* MosaicoScreen/RecordingImport.swift in Sources */,
+				DDCCC8A4F5B01C567F2E5E43 /* MosaicoScreen/RecordingModule.swift in Sources */,
+				8F98F4412AE38861769DC19D /* MosaicoScreen/CameraPhotoModule.swift in Sources */,
+				A5A62F751113495CDEB4F466 /* MosaicoScreen/CameraAlbum.swift in Sources */,
+				81CF828F23412C98091588D4 /* MosaicoScreen/BoardWiFi.swift in Sources */,
+				8AA453EB99515763ADFD9108 /* MosaicoScreen/RadioStations.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E56B5B81B266690B8C3ECAF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B06F4C3194C984CE3E5DEF37 /* Shared/ScreenConfig.swift in Sources */,
+				80DDE975FA4AB8B2F4EE0739 /* ScreenBroadcast/SampleHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		829A90B79357FE93CBF89567 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7327966A4408A995483DE644 /* ScreenBroadcast */;
+			targetProxy = 20671DCE5235A5CAC836525D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		A0F100000000000000000011 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A0F100000000000000000021 /* en */,
+				A0F100000000000000000022 /* zh-Hans */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		A0F100000000000000000012 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A0F100000000000000000023 /* en */,
+				A0F100000000000000000024 /* zh-Hans */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		0CC31A010A9EAFED2597BEBC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				DEAD_CODE_STRIPPING = YES;
+
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5FBC4CFB55735A633BE551FB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = MosaicoScreen/MosaicoScreen.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				ENABLE_DEBUG_DYLIB = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MosaicoScreen/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.timwangjp.mosaico;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7607E060366236497909AD63 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				DEAD_CODE_STRIPPING = YES;
+
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		94296FB980FA57C7190AD99E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ScreenBroadcast/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.timwangjp.mosaico.broadcast;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A29833AEB1996EE37AC7FC56 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				ENABLE_DEBUG_DYLIB = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ScreenBroadcast/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.timwangjp.mosaico.broadcast;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A74A4395320978F791704294 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = MosaicoScreen/MosaicoScreen.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MosaicoScreen/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.timwangjp.mosaico;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		75ECB435B4B5A76FDA76B603 /* Build configuration list for PBXNativeTarget "ScreenBroadcast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A29833AEB1996EE37AC7FC56 /* Debug */,
+				94296FB980FA57C7190AD99E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D7783132E1BE64CC66FCC87D /* Build configuration list for PBXNativeTarget "MosaicoScreen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5FBC4CFB55735A633BE551FB /* Debug */,
+				A74A4395320978F791704294 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DF10D92617D0252A0BF9C919 /* Build configuration list for PBXProject "MosaicoScreen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7607E060366236497909AD63 /* Debug */,
+				0CC31A010A9EAFED2597BEBC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 244210E48437B6556980A702 /* Project object */;
+}

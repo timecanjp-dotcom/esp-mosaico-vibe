@@ -1,0 +1,11 @@
+version: "0.1.0"
+description: Resident mechanical-key input for the Mosaico Interaction module
+targets:
+  - esp32s31
+dependencies:
+  idf: ">=6.2"
+  esp-mosaico-bsp:
+    override_path: ../esp-mosaico-bsp
+  mosaico_module_mgr:
+    override_path: ../mosaico_module_mgr
+  espressif/button: "==4.2.3"

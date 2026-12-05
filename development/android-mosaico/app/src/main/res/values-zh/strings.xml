@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">拼格台</string>
+    <string name="app_name_alternate">TileRelay</string>
+    <string name="about_title">关于</string>
+    <string name="about_body">拼格台是 Mosaico 开发板的手机搭档。连接开发板热点后，你可以把 Android 手机画面投到开发板上，遥控拍照和录音，浏览并下载照片，导入录音，也能管理在线电台。</string>
+    <string name="about_version">版本 %1$s（%2$d）</string>
+    <string name="privacy_title">隐私政策</string>
+    <string name="privacy_website">在浏览器打开隐私政策</string>
+    <string name="privacy_browser_unavailable">此设备没有可用的浏览器。隐私政策地址：%1$s</string>
+    <string name="privacy_connection_title">设备连接和投屏</string>
+    <string name="privacy_connection_body">拼格台无需注册账号，没有广告或跟踪。App 使用本地网络连接你的 Mosaico 开发板。你在 Android 系统面板确认开始投屏后，画面会通过本地 Wi-Fi 传给开发板。投屏只分享画面，App 不录制手机的麦克风或系统声音。</string>
+    <string name="privacy_media_title">照片和录音</string>
+    <string name="privacy_media_body">你选择的照片和录音从开发板传到手机。照片可保存到系统相册，录音保存在 App 内，也可以由你导出。你可使用手机的系统相机扫描开发板二维码。App 不会把这些媒体上传到开发者的服务器。</string>
+    <string name="privacy_radio_title">在线电台</string>
+    <string name="privacy_radio_body">你添加的电台地址会同步到开发板，由开发板请求电台直播流。提供直播流的电台按各自的隐私政策处理这些请求。</string>
+    <string name="privacy_control_title">权限和删除</string>
+    <string name="privacy_control_body">你可以通过系统投屏通知停止分享画面，在系统相册或文件管理器里删除已导出的文件。可通过 Android 应用设置清除 App 内保存的数据。开发板上的原始文件由你在开发板上管理。</string>
+    <string name="projection_notification_title">%1$s 正在共享屏幕</string>
+    <string name="navigation_back">‹ 返回</string>
+</resources>

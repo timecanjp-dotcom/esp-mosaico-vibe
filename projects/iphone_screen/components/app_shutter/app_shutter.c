@@ -323,6 +323,12 @@ esp_err_t app_shutter_system_control(app_shutter_control_t command,const char *a
     return ESP_OK;
 }
 
+esp_err_t app_shutter_confirm_numeric_code(uint32_t code_plus_one)
+{
+    (void)code_plus_one;
+    return ESP_ERR_NOT_SUPPORTED;
+}
+
 esp_err_t app_shutter_trigger(void)
 {
     if (!shutter.worker || !atomic_load(&shutter.ready)) return ESP_ERR_INVALID_STATE;

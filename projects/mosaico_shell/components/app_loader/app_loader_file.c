@@ -7,6 +7,13 @@
 #include <errno.h>
 #ifdef ESP_PLATFORM
 #include "esp_log.h"
+#include "sdkconfig.h"
+#if !CONFIG_ELF_LOADER_LOAD_PSRAM || !CONFIG_SPIRAM_XIP_FROM_PSRAM
+#error "The S31 loader requires PSRAM loading and XiP"
+#endif
+#ifdef CONFIG_SPIRAM_PRE_CONFIGURE_MEMORY_PROTECTION
+#error "The S31 default PSRAM heap is non-executable"
+#endif
 #define LOAD_ERROR(...) ESP_LOGE("app_loader",__VA_ARGS__)
 #define LOAD_INFO(...) ESP_LOGI("app_loader",__VA_ARGS__)
 #else
@@ -37,11 +44,14 @@ static void unload_file(void *driver, void *image)
     loaded_app_t *loaded = image;
     esp_elf_deinit(&loaded->elf);
     free(loaded);
+    LOAD_INFO("App image unloaded");
 }
 
-static int load_impl(const struct mosaico_platform_v1 *platform,const mosaico_system_v1 *system,
-                     const char *path,void **image,const mosaico_app_v2 **app)
+static int load_system(void *driver,const char *path,void **image,const mosaico_app_v2 **app)
 {
+    const app_loader_system_context_t *services = driver;
+    const struct mosaico_platform_v1 *platform = services->platform;
+    const mosaico_system_v1 *system = services->system;
     *image = NULL;
     *app = NULL;
     FILE *file = fopen(path, "rb");
@@ -91,21 +101,5 @@ static int load_impl(const struct mosaico_platform_v1 *platform,const mosaico_sy
     return MOSAICO_OK;
 }
 
-static int load_file(void *driver,const char *path,void **image,const mosaico_app_v2 **app)
-{return load_impl(driver,NULL,path,image,app);}
-static int load_system(void *driver,const char *path,void **image,const mosaico_app_v2 **app)
-{
-    const app_loader_system_context_t *services=driver;
-    return load_impl(services->platform,services->system,path,image,app);
-}
-
-app_runtime_driver_t app_loader_file_driver(void)
-{
-    return (app_runtime_driver_t){.load = load_file, .unload = unload_file};
-}
-app_runtime_driver_t app_loader_platform_driver(const struct mosaico_platform_v1 *platform)
-{
-    return (app_runtime_driver_t){.load=load_file,.unload=unload_file,.context=(void *)platform};
-}
 app_runtime_driver_t app_loader_system_driver(const app_loader_system_context_t *services)
 {return (app_runtime_driver_t){.load=load_system,.unload=unload_file,.context=(void*)services};}

@@ -7,6 +7,7 @@
 - [Espressif MCP services for coding agents](mcp-servers.md)
 - [CLI and device operations](mosaico-cli.md)
 - [Gateways and device ownership](project-gateway.md)
+- [Camera review deletion and screen brightness](camera-display-controls.md)
 - [Game creation and simulation](game-development.md)
 - [Workspace, dependency and 0.2 migration](workspace-migration.md)
 
@@ -40,10 +41,10 @@ See [Mosaico Screen implementation and validation status](iphone-screen.md) for 
 
 - [光影相机（仅拍照容器 App）](light-camera.md)
 - [光影相机：传到手机](light-camera-phone-transfer.md)
+- [光影相机：方向、滤镜、刷新与快门](light-camera-controls.md)
 
 - [相机版容器体积优化](container-size-optimization.md)
 
-- [相机配套容器正式构建记录](camera-build-verified-20261116.md)
 
-- [相机配套容器升级与 App 安装](light-camera-deployment.md)
 - [摄像头启动、桌面网格与独立图标修正](camera-preview-desktop-fixes.md)
+- [在线收音机：独立 App、音频服务与验证状态](online-radio.md)

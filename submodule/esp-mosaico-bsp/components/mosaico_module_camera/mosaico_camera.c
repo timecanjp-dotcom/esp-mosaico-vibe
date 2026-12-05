@@ -216,8 +216,12 @@ static esp_err_t camera_ioctl(int fd, unsigned long request, void *arg,
                      (request == VIDIOC_DQBUF && errno == EPERM))
                         ? ESP_ERR_TIMEOUT
                         : ESP_FAIL;
-    ESP_LOGE(TAG, "%s failed: errno=%d (%s) ret=%s", operation, errno,
-             strerror(errno), esp_err_to_name(ret));
+    if (request == VIDIOC_DQBUF && ret == ESP_ERR_TIMEOUT) {
+        ESP_LOGD(TAG, "%s: no completed frame within poll budget", operation);
+    } else {
+        ESP_LOGE(TAG, "%s failed: errno=%d (%s) ret=%s", operation, errno,
+                 strerror(errno), esp_err_to_name(ret));
+    }
     return ret;
 }
 
@@ -837,6 +841,7 @@ esp_err_t mosaico_camera_start_stream(mosaico_camera_handle_t camera)
         if (ret == ESP_OK) ret = restore_ret;
     }
     if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Camera startup failed: %s", esp_err_to_name(ret));
         const esp_err_t stop_ret = stop_stream(camera);
         if (stop_ret != ESP_OK) {
             ESP_LOGE(TAG, "Rollback failed camera start: %s", esp_err_to_name(stop_ret));
@@ -914,7 +919,7 @@ esp_err_t mosaico_camera_get_frame(mosaico_camera_handle_t camera,
     esp_err_t ret =
         camera_ioctl(camera->fd, VIDIOC_DQBUF, &buffer, "VIDIOC_DQBUF");
     if (ret != ESP_OK) {
-        log_pipeline_state(camera, "VIDIOC_DQBUF failed", ESP_LOG_WARN);
+        if (ret != ESP_ERR_TIMEOUT) log_pipeline_state(camera, "VIDIOC_DQBUF failed", ESP_LOG_WARN);
         xSemaphoreGive(camera->lock);
         return ret;
     }
@@ -936,7 +941,8 @@ esp_err_t mosaico_camera_get_frame(mosaico_camera_handle_t camera,
             ESP_LOGE(TAG, "Requeue invalid frame failed: %s", esp_err_to_name(queue_ret));
         }
         xSemaphoreGive(camera->lock);
-        return ESP_ERR_INVALID_SIZE;
+        /* A discarded frame is retryable only after its buffer is requeued. */
+        return queue_ret == ESP_OK ? ESP_ERR_TIMEOUT : queue_ret;
     }
 
     const size_t frame_size = buffer.bytesused;

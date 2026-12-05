@@ -1,0 +1,44 @@
+--- a/esp-mosaico-vibe-mode/firmware/vibe-mode/cmake/touch_report_validity.cmake
++++ b/esp-mosaico-vibe-mode/firmware/vibe-mode/cmake/touch_report_validity.cmake
+@@ -13,6 +13,17 @@
+         *point_num = 0;
+         return ESP_OK;
+     }]=])
++    set(before_current [=[    /* An ACK-only response is not a new touch snapshot. */
++    if (report[0] == CST9220_REPORT_ACK) {
++        *point_num = 0;
++        return ESP_ERR_NOT_FINISHED;
++    }
++    if (report[CST9220_REPORT_HEADER_SIZE - 1] != CST9220_REPORT_ACK) {
++        ESP_LOGW(TAG, "Malformed report header: first=0x%02x marker=0x%02x",
++                 report[0], report[CST9220_REPORT_HEADER_SIZE - 1]);
++        *point_num = 0;
++        return ESP_ERR_NOT_FINISHED;
++    }]=])
+     set(after [=[    if (report[0] == CST9220_REPORT_ACK || report[CST9220_REPORT_HEADER_SIZE - 1] != CST9220_REPORT_ACK) {
+         /* No fresh valid report: preserve the caller's current contact. A
+          * real release still arrives as a valid report and is decoded below. */
+@@ -21,10 +32,21 @@
+     }]=])
+     string(FIND "${contents}" "${before}" found)
+     if(found LESS 0)
++        string(FIND "${contents}" "${before_current}" found_current)
++    else()
++        set(found_current -1)
++    endif()
++    if(found LESS 0 AND found_current LESS 0)
+         message(FATAL_ERROR "Review Vibe touch report override: pinned driver changed")
+     endif()
+-    string(REPLACE "${before}" "${after}" patched "${contents}")
+-    string(FIND "${patched}" "${before}" remaining)
++    if(NOT found LESS 0)
++        string(REPLACE "${before}" "${after}" patched "${contents}")
++        set(pattern "${before}")
++    else()
++        string(REPLACE "${before_current}" "${after}" patched "${contents}")
++        set(pattern "${before_current}")
++    endif()
++    string(FIND "${patched}" "${pattern}" remaining)
+     if(NOT remaining LESS 0)
+         message(FATAL_ERROR "Review Vibe touch report override: source replacement failed")
+     endif()

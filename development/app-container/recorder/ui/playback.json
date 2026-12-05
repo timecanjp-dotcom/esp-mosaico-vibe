@@ -1,0 +1,21 @@
+{
+  "screen": "recorder_playback",
+  "w": 480,
+  "h": 480,
+  "screen_bg": "#161819",
+  "font": "../../../../projects/light_camera/components/app_camera/ui/fonts/NotoSansSC-Regular.ttf",
+  "default_font_size": 22,
+  "swipe": false,
+  "objects": [
+    { "type": "label", "x": 24, "y": 27, "w": 330, "h": 44, "text": "录音回放", "font_size": 30, "fg_color": "#F3F4F2" },
+    { "type": "label", "x": 26, "y": 84, "w": 428, "h": 208, "text": "等待转写", "font_size": 24, "text_align": "left", "overflow": "clip", "fg_color": "#F3F4F2",
+      "bind": "transcript", "bind_target": "text", "font_charset": "等待转写请在手机完成后同步" },
+    { "type": "button", "x": 166, "y": 308, "w": 148, "h": 56, "callback": "stop_playback", "radius": 18, "bg_color": "#272A2D" },
+    { "type": "label", "parent": 2, "x": 0, "y": 0, "w": 148, "h": 56, "text": "停止", "text_align": "center", "fg_color": "#FFFFFF" },
+    { "type": "progress", "x": 26, "y": 400, "w": 428, "h": 12, "value": 0, "min": 0, "max": 100, "radius": 6, "bind": "progress", "bind_target": "value", "fg_color": "#F0444F", "bg_color": "#393C3F" },
+    { "type": "label", "x": 26, "y": 424, "w": 160, "h": 33, "text": "00:00", "fg_color": "#B2B7BA",
+      "bind": "position", "bind_target": "text", "font_charset": "0123456789:" },
+    { "type": "label", "x": 294, "y": 424, "w": 160, "h": 33, "text": "00:00", "text_align": "right", "fg_color": "#B2B7BA",
+      "bind": "duration", "bind_target": "text", "font_charset": "0123456789:" }
+  ]
+}

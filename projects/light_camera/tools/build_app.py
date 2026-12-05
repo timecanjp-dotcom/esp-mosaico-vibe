@@ -7,11 +7,13 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+from prepare_ui import compile_scene
 
 APP=Path(__file__).resolve().parents[1]
 ROOT=APP.parents[1]
 PIN='7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe'
-p=argparse.ArgumentParser();p.add_argument('--version',type=int,default=1);args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--version',type=int,default=1)
+p.add_argument('--output',type=Path,default=APP/'dist');args=p.parse_args()
 if not 1<=args.version<=4294967295: p.error('version must be 1..4294967295')
 idf=Path(os.environ.get('IDF_PATH',ROOT/'.camera-tools/esp-idf-7b9cc1ac'))
 if subprocess.check_output(['git','-C',str(idf),'rev-parse','HEAD'],text=True).strip()!=PIN:
@@ -21,15 +23,18 @@ if not compiler:
     paths=list((ROOT/'.tools/espressif/tools/riscv32-esp-elf').glob('*/riscv32-esp-elf/bin/riscv32-esp-elf-gcc'))
     if len(paths)!=1: raise SystemExit('Activate the pinned ESP-IDF environment first')
     compiler=str(paths[0])
-out=APP/'dist'/str(args.version)
+out=args.output.resolve()/str(args.version)
 if (out/'manifest.json').exists(): raise SystemExit('Published version exists; choose a new --version')
 out.mkdir(parents=True,exist_ok=True);elf=out/'app.elf'
+ui=out/'build-ui'
+compile_scene(ui)
 subprocess.run([compiler,'-mno-cm-popret','-mabi=ilp32f',
     '-march=rv32imafcb_zicsr_zifencei_zcb_zcmp_zcmt_xesploop_xespv','-mtune=esp32s31',
     '-std=c11','-Os','-Wall','-Wextra','-Werror','-fPIC','-shared','-nostdlib','-nostartfiles',
-    '-fno-builtin','-Wl,-e,app_main','-Wl,--hash-style=sysv','-Wl,--no-undefined',
+    '-fno-builtin','-fno-tree-loop-distribute-patterns','-Wl,-e,app_main','-Wl,--hash-style=sysv','-Wl,--no-undefined',
     '-I'+str(ROOT/'development/app-container/sdk'),'-I'+str(APP/'components/app_camera/include'),
-    '-DAPP_VERSION='+str(args.version),str(APP/'main/container_main.c'),
+    '-I'+str(ui),'-DAPP_VERSION='+str(args.version),str(APP/'main/container_main.c'),
+    str(ui/'camera_ui_bundle.c'),str(APP/'components/app_camera/app_camera_ui.c'),
     str(APP/'components/app_camera/app_camera.c'),str(APP/'components/app_camera/camera_filter.c'),
     '-o',str(elf)],check=True)
 raw=elf.read_bytes()

@@ -9,6 +9,8 @@ static inline unsigned photo_clip(int n) { return n<0 ? 0u : n>255 ? 255u : (uns
 static inline bool photo_convert_uyvy(const uint8_t *src,size_t bytes,unsigned w,
                                       unsigned h,unsigned stride,uint16_t *out)
 {
+    /* esp-video leaves packed UYVY stride unspecified; BSP examples use width * 2. */
+    if (!stride && w<=UINT32_MAX/2) stride=w*2;
     if (!src || !out || w<2 || !h || (w&1) || w>UINT32_MAX/2 || stride<w*2
         || h>SIZE_MAX/stride || bytes<(size_t)stride*h) return false;
     unsigned edge=w<h ? w : h,ox=(w-edge)/2,oy=(h-edge)/2;

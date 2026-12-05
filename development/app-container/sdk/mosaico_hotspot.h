@@ -1,0 +1,5 @@
+#pragma once
+
+#define MOSAICO_HOTSPOT_SSID "Mosaico-Screen"
+#define MOSAICO_HOTSPOT_PASSWORD "88888888"
+#define MOSAICO_HOTSPOT_CHANNEL 6

@@ -12,6 +12,7 @@ struct app_connectivity {
     mosaico_system_v1 services;
     mosaico_connection_snapshot_t snapshot;
     mosaico_bt_snapshot_t bt_previous;
+    uint32_t pairing_code_plus_one;
     nvs_handle_t nvs;
     bool have_nvs,initialized,storage_ready,started,sta_enabled,have_profile,connecting;
     bool ap_leased,suspended,user_disconnected,save_candidate,candidate_attempted,sntp_started,bt_saved;

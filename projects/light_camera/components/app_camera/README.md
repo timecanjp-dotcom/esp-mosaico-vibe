@@ -19,3 +19,27 @@ cannot shoot/change filters during sharing. Closing transfer retries until HTTP
 and display are drained, then reopens the sensor and restores the same filter.
 If the host has only the original media prefix, capture still works and SHARE
 shows an unavailable message. stop closes transfer before the base media service.
+
+The flash button selects still-photo illumination, initially off on every start.
+The optional `set_flash` media tail is size/pointer checked before selection.
+The optional `delete_review` tail is checked before showing gallery deletion.
+The App owns confirmation and freezes navigation while it is open; the host
+checks the expected photo ID and deletes only that foreground App file.
+Cancellation and stale confirmations never delete. Successful deletion refreshes
+the gallery and marks the capacity estimate dirty for return to the camera.
+Shutter enables the LED, continues draining preview frames for 200 ms, turns the
+LED off after acquiring the still pixels, then encodes/saves. A one-second
+no-frame timeout, capture error, review/share transition, facing change and stop
+cancel illumination; a failed off retains ownership for cleanup/retry. Low space
+rejects the shutter before lighting. Preview is never a persistent torch mode.
+The App owns selection/timing/UI; the host owns GPIO and forces off before any
+retryable resource drain. Native simulation verifies state/timing, not real light.
+
+The App scene uses the confirmed Vibe palette, round back targets, an orange
+flash state, a circular shutter and aligned capacity/filter labels. Review can
+open photo transfer after its display leases drain. Both still pictures and
+live RGB565 frames retain their original dimensions; only the static black
+placeholder uses automatic lossless compression.
+
+The canvas image retains 480×480 source geometry inside a clipped y=84..374
+viewport. Headers/footers own the remaining pixels; saved JPEGs remain full size.

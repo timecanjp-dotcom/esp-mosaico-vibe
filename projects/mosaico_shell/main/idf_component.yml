@@ -1,5 +1,6 @@
 dependencies:
   idf: ">=6.2"
+  espressif/esp_audio_simple_player: "==1.1.0"
   esp-mosaico-bsp:
     version: "*"
     override_path: "../../../submodule/esp-mosaico-bsp/components/esp-mosaico-bsp"
@@ -13,3 +14,6 @@ dependencies:
   mosaico_module_camera:
     version: "*"
     override_path: "../../../submodule/esp-mosaico-bsp/components/mosaico_module_camera"
+  mosaico_module_interact_keys:
+    version: "*"
+    override_path: "../../../submodule/esp-mosaico-bsp/components/mosaico_module_interact_keys"

@@ -10,24 +10,41 @@
 #include <string.h>
 int platform_open_ap(void *context,const char *ssid,const char *password,unsigned channel)
 {
+    /* The legacy ELF ABI supplies credentials; the resident system owns the AP. */
+    (void)ssid;(void)password;(void)channel;
     app_platform_t *p=context;
     if(p->closing || p->wifi_started || !p->connectivity)return MOSAICO_ERROR;
+    if(!app_connectivity_ap_active(p->connectivity))
+        return platform_error(p,"enable hotspot from the desktop Hotspot page",ESP_ERR_INVALID_STATE);
     atomic_store(&p->input,0);p->last_error=0;
-    esp_err_t result=app_connectivity_ap_acquire(p->connectivity,ssid,password,channel);
-    p->wifi_started=true; /* Also retain a partially acquired lease for stop. */
-    if(result!=ESP_OK)return platform_error(p,"system hotspot",result);
+    p->wifi_started=true;
     return MOSAICO_OK;
 }
-static esp_err_t low_latency(httpd_handle_t server,int socket)
+esp_err_t platform_ap_http_open(httpd_handle_t server,int socket)
 {
     (void)server;int yes=1;
-    /* AP+STA must not expose the unauthenticated viewfinder receiver to the
-     * upstream LAN. The legacy phone endpoint remains 192.168.4.1 only. */
-    struct sockaddr_in local;socklen_t size=sizeof(local);
-    if(getsockname(socket,(struct sockaddr*)&local,&size)!=0 || local.sin_family!=AF_INET ||
-            local.sin_addr.s_addr!=htonl(0xc0a80401u))return ESP_FAIL;
+    /* IPv6-enabled IDF httpd accepts IPv4 clients on its dual-stack socket.
+     * getsockname then returns ::ffff:192.168.4.1, not sockaddr_in. Keep
+     * the AP-only restriction while admitting both representations. */
+    struct sockaddr_storage local={0};socklen_t size=sizeof(local);
+    if(getsockname(socket,(struct sockaddr*)&local,&size)!=0 || size>sizeof(local))return ESP_FAIL;
+    uint32_t address=0;
+    if(local.ss_family==AF_INET && size>=sizeof(struct sockaddr_in)) {
+        address=((const struct sockaddr_in*)&local)->sin_addr.s_addr;
+    }
+#if CONFIG_LWIP_IPV6
+    else if(local.ss_family==AF_INET6 && size>=sizeof(struct sockaddr_in6)) {
+        static const uint8_t mapped[12]={0,0,0,0,0,0,0,0,0,0,0xff,0xff};
+        const struct sockaddr_in6 *v6=(const struct sockaddr_in6*)&local;
+        if(memcmp(v6->sin6_addr.s6_addr,mapped,sizeof(mapped))!=0)return ESP_FAIL;
+        memcpy(&address,v6->sin6_addr.s6_addr+12,sizeof(address));
+    }
+#endif
+    else return ESP_FAIL;
+    if(address!=htonl(0xc0a80401u))return ESP_FAIL;
     return setsockopt(socket,IPPROTO_TCP,TCP_NODELAY,&yes,sizeof(yes))==0 ? ESP_OK : ESP_FAIL;
 }
+
 static void snapshot(app_platform_t *p)
 {
     portENTER_CRITICAL(&p->info_lock);
@@ -105,7 +122,7 @@ int platform_open_http(void *context,unsigned port,const char *post,const char *
     }
     p->http_config=(httpd_config_t)HTTPD_DEFAULT_CONFIG();
     p->http_config.server_port=(uint16_t)port;p->http_config.stack_size=8192;
-    p->http_config.open_fn=low_latency;p->http_config.recv_wait_timeout=2;
+    p->http_config.open_fn=platform_ap_http_open;p->http_config.recv_wait_timeout=2;
     p->http_config.send_wait_timeout=2;p->http_config.max_open_sockets=3;
     p->http_config.lru_purge_enable=true;
     esp_err_t result=httpd_start(&p->server,&p->http_config);
@@ -150,10 +167,7 @@ int platform_network_close(app_platform_t *p)
         p->server=NULL;
     }
     if (p->leased_upload) return MOSAICO_BUSY;
-    if (p->wifi_started) {
-        if (app_connectivity_ap_release(p->connectivity)!=ESP_OK) return MOSAICO_BUSY;
-        p->wifi_started=false;
-    }
+    p->wifi_started=false;
     if (p->free_uploads) { vQueueDelete(p->free_uploads);p->free_uploads=NULL; }
     if (p->latest_upload) { vQueueDelete(p->latest_upload);p->latest_upload=NULL; }
     for (unsigned i=0;i<3;++i) { free(p->uploads[i]);p->uploads[i]=NULL; }

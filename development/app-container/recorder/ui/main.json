@@ -1,0 +1,26 @@
+{
+  "screen": "recorder",
+  "w": 480,
+  "h": 480,
+  "screen_bg": "#161819",
+  "font": "../../../../projects/light_camera/components/app_camera/ui/fonts/NotoSansSC-Regular.ttf",
+  "default_font_size": 22,
+  "swipe": false,
+  "objects": [
+    { "type": "label", "x": 24, "y": 28, "w": 260, "h": 40, "text": "录音机", "font_size": 30, "fg_color": "#F3F4F2" },
+    { "type": "label", "x": 0, "y": 158, "w": 480, "h": 74, "text": "00:00", "font_size": 60, "text_align": "center", "fg_color": "#F3F4F2",
+      "bind": "elapsed", "bind_target": "text", "font_charset": "0123456789:" },
+    { "type": "label", "x": 0, "y": 245, "w": 480, "h": 36, "text": "录音中", "text_align": "center", "fg_color": "#B2B7BA",
+      "bind": "status", "bind_target": "text", "font_charset": "录音中已暂停保存失败" },
+    { "type": "button", "x": 327, "y": 20, "w": 129, "h": 56, "callback": "blank", "radius": 18, "bg_color": "#272A2D" },
+    { "type": "label", "parent": 3, "x": 0, "y": 0, "w": 129, "h": 56, "text": "息屏", "text_align": "center", "fg_color": "#F3F4F2" },
+    { "type": "button", "x": 76, "y": 363, "w": 148, "h": 64, "callback": "pause", "radius": 20, "bg_color": "#272A2D" },
+    { "type": "label", "parent": 5, "x": 0, "y": 0, "w": 148, "h": 64, "text": "暂停", "text_align": "center", "fg_color": "#F3F4F2",
+      "bind": "pause_label", "bind_target": "text", "font_charset": "暂停继续" },
+    { "type": "button", "x": 256, "y": 363, "w": 148, "h": 64, "callback": "stop", "radius": 20, "bg_color": "#A32630" },
+    { "type": "label", "parent": 7, "x": 0, "y": 0, "w": 148, "h": 64, "text": "停止", "text_align": "center", "fg_color": "#FFFFFF" },
+    { "type": "button", "x": 0, "y": 0, "w": 480, "h": 480, "callback": "wake", "bind": "blank_cover", "bind_target": "visible",
+      "hidden": true, "bg_color": "#000000" },
+    { "type": "container", "parent": 9, "x": 20, "y": 448, "w": 12, "h": 12, "radius": 6, "bg_color": "#F0444F" }
+  ]
+}

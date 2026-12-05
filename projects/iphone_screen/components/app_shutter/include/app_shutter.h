@@ -15,7 +15,11 @@ typedef struct {
     uint8_t count;
     int error;
     char name[32],peer[18],bonded[3][18];
+    uint32_t pairing_code_plus_one; /* Local display only, zero when inactive. */
+    uint8_t numeric_reply; /* 0 untouched, 1 queued, 2 rejected. */
+    uint8_t auth_result; /* 0 no result, 0xff success, otherwise the stack failure reason. */
 } app_shutter_system_status_t;
 esp_err_t app_shutter_system_start(bool enabled);
 esp_err_t app_shutter_system_control(app_shutter_control_t,const char *peer_address);
 void app_shutter_system_status(app_shutter_system_status_t *out);
+esp_err_t app_shutter_confirm_numeric_code(uint32_t code_plus_one);

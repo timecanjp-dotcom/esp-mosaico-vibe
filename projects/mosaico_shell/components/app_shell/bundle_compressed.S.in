@@ -1,0 +1,7 @@
+.section .rodata
+.balign 64
+.global bundle_start
+bundle_start:
+.incbin "@compressed_bundle@"
+.global bundle_end
+bundle_end:

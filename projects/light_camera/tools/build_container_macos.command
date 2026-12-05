@@ -7,6 +7,7 @@ TASK_RUNNER="$TASK_ROOT/submodule/esp-mosaico-utils/mosaico-tools/skills/idf-low
 export MOSAICO_OFFLINE_DEPS=1
 bash "$TASK_ENV" python "$TASK_ROOT/projects/light_camera/tools/prepare_offline_dependencies.py"
 bash "$TASK_ENV" python "$TASK_ROOT/projects/light_camera/tools/run_checks.py"
+bash "$TASK_ENV" python "$TASK_ROOT/projects/light_camera/tools/test_external_keys.py"
 bash "$TASK_ENV" python "$TASK_ROOT/projects/light_camera/tools/test_camera_startup.py"
 bash "$TASK_ENV" python "$TASK_ROOT/projects/light_camera/tools/test_desktop_grid.py"
 bash "$TASK_ENV" python "$TASK_ROOT/projects/light_camera/tools/configure_container_profile.py"

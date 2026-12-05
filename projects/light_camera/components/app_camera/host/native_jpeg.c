@@ -34,3 +34,24 @@ int camera_native_jpeg(const uint16_t *pixels,uint8_t **out,size_t *size)
     if(provider)CGDataProviderRelease(provider);if(space)CGColorSpaceRelease(space);free(rgb);
     return result;
 }
+
+/* Desktop ImageIO counterpart to the device JPEG decoder. */
+int camera_native_decode(const uint8_t *bytes,size_t size,uint16_t *pixels)
+{
+    CFDataRef data=CFDataCreate(NULL,bytes,(CFIndex)size);if(!data)return -1;
+    CGImageSourceRef source=CGImageSourceCreateWithData(data,NULL);
+    CGImageRef image=source ? CGImageSourceCreateImageAtIndex(source,0,NULL) : NULL;
+    CGColorSpaceRef space=CGColorSpaceCreateDeviceRGB();
+    uint8_t *rgba=NULL;CGContextRef bitmap=NULL;int result=-1;
+    if(!image || !space || CGImageGetWidth(image)!=480 || CGImageGetHeight(image)!=480)goto done;
+    rgba=malloc(480*480*4);if(!rgba)goto done;
+    bitmap=CGBitmapContextCreate(rgba,480,480,8,480*4,space,kCGImageAlphaNoneSkipLast|kCGBitmapByteOrder32Big);
+    if(!bitmap)goto done;
+    CGContextDrawImage(bitmap,CGRectMake(0,0,480,480),image);
+    for(unsigned i=0;i<480*480;++i)
+        pixels[i]=(uint16_t)(((rgba[i*4]>>3)<<11)|((rgba[i*4+1]>>2)<<5)|(rgba[i*4+2]>>3));
+    result=0;
+ done:
+    if(bitmap)CGContextRelease(bitmap);free(rgba);if(space)CGColorSpaceRelease(space);
+    if(image)CGImageRelease(image);if(source)CFRelease(source);CFRelease(data);return result;
+}

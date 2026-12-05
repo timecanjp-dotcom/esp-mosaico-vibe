@@ -18,3 +18,25 @@
 
 /.camera-deps/
 **/.offline-deps/
+
+# Local settings and generated output
+/.codex/
+/.cursor/
+/.mcp.json
+**/.gateway/
+**/.gradle/
+**/dist/
+**/out/
+**/local.properties
+**/xcuserdata/
+**/*.xcuserstate
+**/.env*
+**/*.elf
+**/*.mobileprovision
+**/*.jks
+**/*.keystore
+**/*.key
+**/*.p8
+**/*.p12
+**/*.pem
+**/*.pfx

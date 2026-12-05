@@ -54,6 +54,7 @@ int platform_present_jpeg(void *context,const uint8_t *bytes,size_t size,mosaico
             || decoded!=(uint32_t)info.width*info.height*2) return MOSAICO_ERROR;
     timing->decode_us=(uint32_t)(esp_timer_get_time()-begin);begin=esp_timer_get_time();
     platform_native_pixels((uint16_t *)rgb->bytes,info.width);
+    if (p->photo_review) platform_review_pixels((uint16_t *)rgb->bytes);
     timing->scale_us=(uint32_t)(esp_timer_get_time()-begin);begin=esp_timer_get_time();
     atomic_store(&rgb->borrowed,true);
     esp_gsp_err_t result=esp_gsp_canvas_try_push(p->ui,p->canvas_bind,rgb->bytes,480*2,released,rgb);

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TileRelay</string>
+    <string name="app_name_alternate">拼格台</string>
+    <string name="about_title">About</string>
+    <string name="about_body">TileRelay is the Android companion for your Mosaico board. Connect to the board’s hotspot to mirror your phone screen, control the board’s camera and recorder, browse and download photos, import recordings, and manage internet radio stations.</string>
+    <string name="about_version">Version %1$s (%2$d)</string>
+    <string name="privacy_title">Privacy Policy</string>
+    <string name="privacy_website">Open privacy policy in browser</string>
+    <string name="privacy_browser_unavailable">No browser is available. Privacy policy: %1$s</string>
+    <string name="privacy_connection_title">Device connection and screen sharing</string>
+    <string name="privacy_connection_body">TileRelay does not require an account and contains no ads or tracking. It uses the local network to connect to your Mosaico board. After you confirm screen sharing in Android, the app sends the screen video to the board over local Wi-Fi. Screen sharing does not capture microphone or system audio.</string>
+    <string name="privacy_media_title">Photos and recordings</string>
+    <string name="privacy_media_body">Selected photos and recordings are transferred from your board to your phone. Photos can be saved to the system gallery. Recordings are kept in the app and can be exported when you choose. You can use the system camera to scan the board’s QR code. The app does not upload this media to the developer’s servers.</string>
+    <string name="privacy_radio_title">Internet radio</string>
+    <string name="privacy_radio_body">Station addresses you add are sent to the board, which requests the radio streams. The stations that provide those streams handle requests under their own privacy policies.</string>
+    <string name="privacy_control_title">Permissions and deletion</string>
+    <string name="privacy_control_body">You can stop screen sharing from the system notification and delete exported media in your gallery or file manager. You can clear data stored in the app from Android app settings. You manage original files on the board itself.</string>
+    <string name="projection_notification_title">%1$s is sharing your screen</string>
+    <string name="navigation_back">‹ Back</string>
+</resources>

@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "TileRelay";
+"CFBundleName" = "TileRelay";
+"NSCameraUsageDescription" = "Scans the board’s hotspot and photo-sharing QR codes and tests camera mirroring.";
+"NSLocalNetworkUsageDescription" = "Connects to your board to share the screen, control it, and transfer photos and recordings.";
+"NSPhotoLibraryAddUsageDescription" = "Saves the board photos you select to the iPhone photo library.";

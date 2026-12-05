@@ -66,8 +66,6 @@ int platform_network_close(app_platform_t *);
 int platform_image_close(app_platform_t *);
 void *heap_caps_aligned_alloc(size_t,size_t,unsigned);
 int esp_gsp_canvas_try_push(void *,uint16_t,const void *,size_t,void (*)(void *),void *);
-int app_shell_photo_share_view(void *,const mosaico_photo_share_view *);
-int app_shell_photo_share_hide(void *);
 
 esp_netif_t *esp_netif_get_handle_from_ifkey(const char *);
 void app_connectivity_snapshot(void *,mosaico_connection_snapshot_t *);

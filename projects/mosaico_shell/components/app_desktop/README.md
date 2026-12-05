@@ -70,6 +70,12 @@ polls app_connectivity and publishes locked, credential-free snapshots. Password
 queue copies are cleared after processing. System settings require idle App runtime
 and no active install. Existing install/uninstall and mirror lifecycle stay serialized.
 
+The desktop, settings and hotspot pages show the system status bar. Its network
+icons use the published connection state, and the battery graphic uses the BSP
+fuel gauge. The clock uses SNTP-synchronized time with the local UTC+09:00 offset.
+Before synchronization the clock shows `--:--`. The desktop worker samples time
+once per second and the battery every 30 seconds while the status bar is visible.
+
 Method 4 with payload byte 01 returns 128-byte CON1 (empty DPS1 unchanged):
 revision u32@4, Wi-Fi state u32@8, flags u32@12, Wi-Fi error i32@16, BLE error
 i32@20, SSID33@24, IP16@57, BLEname32@73, peer18@105, bonds u8@123, scan count
@@ -77,3 +83,10 @@ u8@124, reserved125..127. Flags: STA1, AP2, scan4, BTavailable8, BTon16,
 BTconnected32, encrypted64, pending128, savedSTA256, suspended512, advertising1024.
 No credentials, driver calls or mutations from the RPC callback. Verify firmware
 and Boot ID independently; IP state does not certify Internet availability.
+
+Method 3 also accepts byte 01 followed by 1–48 ASCII App ID bytes (no NUL) to
+select/open that installed App through the same desktop owner queue. IDs follow
+store syntax. Existing one-byte open/home requests are unchanged. Submission
+only queues intent; method 4 must confirm the selected version and successful
+WAITING state. This allows `mosaico.py iris rpc` to repeat real App lifecycle
+checks without requiring a physical tile tap after each firmware reboot.

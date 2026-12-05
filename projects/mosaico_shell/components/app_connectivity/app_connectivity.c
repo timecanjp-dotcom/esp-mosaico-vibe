@@ -2,6 +2,7 @@
 #include "app_shutter.h"
 #include "esp_netif_sntp.h"
 #include "esp_log.h"
+#include "mosaico_hotspot.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -38,17 +39,20 @@ static esp_err_t initialize_radio(app_connectivity_t *s)
     s->init_config.dynamic_tx_buf_num=16;s->init_config.rx_ba_win=6;
     esp_err_t error=esp_wifi_init(&s->init_config);
     if (error!=ESP_OK) return error;
-    s->initialized=true;
     error=esp_wifi_set_storage(WIFI_STORAGE_RAM);
     /* Seed a secured AP config while stopped, before any APSTA transition can
      * start advertising. Never briefly publish the driver's default open AP. */
-    if(error==ESP_OK)error=esp_wifi_set_mode(WIFI_MODE_APSTA);
     memset(&s->ap_config,0,sizeof(s->ap_config));
-    memcpy(s->ap_config.ap.ssid,"Mosaico-Screen",14);s->ap_config.ap.ssid_len=14;
-    memcpy(s->ap_config.ap.password,"88888888",8);
-    s->ap_config.ap.max_connection=1;s->ap_config.ap.channel=6;s->ap_config.ap.authmode=WIFI_AUTH_WPA2_PSK;
+    memcpy(s->ap_config.ap.password,MOSAICO_HOTSPOT_PASSWORD,sizeof(MOSAICO_HOTSPOT_PASSWORD));
+    if(error==ESP_OK)error=esp_wifi_set_mode(WIFI_MODE_APSTA);
+    memcpy(s->ap_config.ap.ssid,MOSAICO_HOTSPOT_SSID,sizeof(MOSAICO_HOTSPOT_SSID));
+    s->ap_config.ap.ssid_len=sizeof(MOSAICO_HOTSPOT_SSID)-1;
+    s->ap_config.ap.max_connection=1;s->ap_config.ap.channel=MOSAICO_HOTSPOT_CHANNEL;
+    s->ap_config.ap.authmode=WIFI_AUTH_WPA2_PSK;s->ap_config.ap.pmf_cfg.capable=true;
     if(error==ESP_OK)error=esp_wifi_set_config(WIFI_IF_AP,&s->ap_config);
     s->storage_ready=error==ESP_OK;
+    s->initialized=s->storage_ready;
+    if(error!=ESP_OK) (void)esp_wifi_deinit();
     return error;
 }
 static esp_err_t mode(app_connectivity_t *s)
@@ -74,7 +78,7 @@ static esp_err_t mode(app_connectivity_t *s)
 }
 static void begin_connect(app_connectivity_t *s)
 {
-    if (!s->sta_enabled || s->suspended || s->ap_leased || s->user_disconnected || s->connecting) return;
+    if (!s->sta_enabled || s->suspended || s->user_disconnected || s->connecting) return;
     const char *ssid=s->save_candidate ? s->candidate_ssid : s->saved_ssid;
     const char *password=s->save_candidate ? s->candidate_password : s->saved_password;
     if (!*ssid) return;
@@ -143,9 +147,6 @@ static void sync_link(app_connectivity_t *s)
         changed(s);return;
     }
     s->snapshot.wifi.ip[0]=0;
-    if(s->ap_leased && !associated && !s->suspended) {
-        s->suspended=true;s->snapshot.wifi.suspended=true;(void)mode(s);
-    }
     if (!s->sta_enabled) s->snapshot.wifi.state=MOSAICO_WIFI_OFF;
     else if (s->connecting && !associated) {
         int reason=atomic_exchange(&s->disconnect_reason,0);
@@ -250,6 +251,7 @@ void app_connectivity_poll(app_connectivity_t *s,uint64_t now)
             && !s->snapshot.wifi.scanning && (s->have_profile || s->save_candidate))begin_connect(s);
     app_shutter_system_status_t bt;
     app_shutter_system_status(&bt);
+    s->pairing_code_plus_one=bt.pairing_code_plus_one;
     mosaico_bt_snapshot_t *view=&s->snapshot.bluetooth;
     view->available=bt.available;view->enabled=bt.enabled;view->connected=bt.connected;
     view->encrypted=bt.encrypted;view->pending=bt.pending;view->advertising=bt.advertising;
@@ -264,6 +266,22 @@ void app_connectivity_poll(app_connectivity_t *s,uint64_t now)
         if(save_flag(s,"bt_on",s->snapshot.bluetooth.enabled)==ESP_OK)s->bt_saved=s->snapshot.bluetooth.enabled;
     }
     s->snapshot.wifi.configured=s->have_profile;
+}
+uint32_t app_connectivity_pairing_code_plus_one(const app_connectivity_t *s)
+{
+    return s ? s->pairing_code_plus_one : 0;
+}
+esp_err_t app_connectivity_bt_confirm(uint32_t code_plus_one)
+{
+    return app_shutter_confirm_numeric_code(code_plus_one);
+}
+void app_connectivity_bt_pairing_status(uint8_t status[3])
+{
+    app_shutter_system_status_t bt;
+    app_shutter_system_status(&bt);
+    status[0]=bt.pairing_code_plus_one!=0;
+    status[1]=bt.numeric_reply;
+    status[2]=bt.auth_result;
 }
 void app_connectivity_snapshot(app_connectivity_t *s,mosaico_connection_snapshot_t *out)
 {
@@ -329,25 +347,14 @@ esp_err_t app_connectivity_forget(app_connectivity_t *s)
     if(error==ESP_OK) {s->have_profile=false;s->saved_ssid[0]=0;memset(s->saved_password,0,sizeof(s->saved_password));}
     changed(s);return error;
 }
-esp_err_t app_connectivity_ap_acquire(app_connectivity_t *s,const char *ssid,const char *password,unsigned channel)
+esp_err_t app_connectivity_ap_acquire(app_connectivity_t *s)
 {
-    if(!ready(s) || s->ap_leased || !ssid || !password || !*ssid || strlen(ssid)>32 ||
-            strlen(password)<8 || strlen(password)>63 || channel<1 || channel>11)return ESP_ERR_INVALID_ARG;
-    cancel_scan(s);
-    s->suspended=s->snapshot.wifi.state!=MOSAICO_WIFI_IP_READY;
-    if(s->connecting && s->initialized)(void)esp_wifi_disconnect();
-    s->connecting=false;s->ap_leased=true;
+    if(!ready(s))return ESP_ERR_INVALID_STATE;
+    if(s->ap_leased && s->snapshot.wifi.ap_active)return ESP_OK;
+    s->ap_leased=true;
     esp_err_t error=mode(s);
-    if(error==ESP_OK) {
-        memset(&s->ap_config,0,sizeof(s->ap_config));
-        memcpy(s->ap_config.ap.ssid,ssid,strlen(ssid));s->ap_config.ap.ssid_len=strlen(ssid);
-        memcpy(s->ap_config.ap.password,password,strlen(password));
-        s->ap_config.ap.channel=channel;s->ap_config.ap.max_connection=1;
-        s->ap_config.ap.authmode=WIFI_AUTH_WPA2_PSK;s->ap_config.ap.pmf_cfg.capable=true;
-        error=esp_wifi_set_config(WIFI_IF_AP,&s->ap_config);
-    }
     s->snapshot.wifi.ap_active=error==ESP_OK;s->snapshot.wifi.suspended=s->suspended;
-    if(error!=ESP_OK && !s->started) {s->ap_leased=false;s->suspended=false;}
+    if(error!=ESP_OK) {s->ap_leased=false;(void)mode(s);}
     else sync_link(s);
     changed(s);return error;
 }
@@ -365,6 +372,14 @@ esp_err_t app_connectivity_ap_release(app_connectivity_t *s)
         s->snapshot.wifi.ap_active=true;s->snapshot.wifi.suspended=suspended;
     }
     changed(s);return error;
+}
+bool app_connectivity_ap_active(const app_connectivity_t *s)
+{
+    return s && s->snapshot.wifi.ap_active;
+}
+const char *app_connectivity_ap_password(const app_connectivity_t *s)
+{
+    return app_connectivity_ap_active(s) ? (const char *)s->ap_config.ap.password : NULL;
 }
 esp_err_t app_connectivity_bt_enabled(app_connectivity_t *s,bool enabled)
 { return ready(s) ? app_shutter_system_control(enabled ? APP_SHUTTER_ENABLE : APP_SHUTTER_DISABLE,NULL) : ESP_ERR_INVALID_STATE; }

@@ -1,0 +1,12 @@
+dependencies:
+  idf:
+    version: ">=6.2"
+
+  esp-mosaico-bsp:
+    path: ../../../components/esp-mosaico-bsp
+
+  mosaico_module_camera:
+    path: ../../../components/mosaico_module_camera
+
+  espressif/esp_new_jpeg:
+    version: "^1.0.0"
